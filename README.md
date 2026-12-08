@@ -45,8 +45,8 @@ fibers, MPO-16 connector, IOX glass substrate, this PIC, and the switch ASIC.
 | 21-22 | taper split, 180 nm tip | tip-width sensitivity |
 | 23-24 | REF-B, reference loopback, north edge | uniformity statistic |
 
-The die is deliberately half interface-qualification vehicle, half
-optical-engine skeleton: the loopbacks, cutbacks and taper splits grade
+The die serves two purposes: interface qualification, and a passive
+skeleton of the optical engine. The loopbacks, cutbacks and taper splits grade
 the glass-to-PIC interface (what must be proven first), while the WDM
 ring bank and the 2x2 thermo-optic switch cell are the passive optical
 circuit of the transceiver engine that would sit beside a switch ASIC
@@ -58,7 +58,7 @@ glass substrate.
 ## Cell gallery
 
 The die overview above is at 5 mm scale; the devices are micrometers.
-What each cell actually looks like, rendered by KLayout with gdsfactory's
+What each cell looks like, rendered by KLayout with gdsfactory's
 layer colours (`python figures.py` regenerates them; it calls KLayout in
 batch mode through `klayout_images.py`):
 
@@ -132,8 +132,8 @@ without touching (the smallest intended spacing on the die is the
 300 nm ring-to-bus gap). A third rule flags shapes from two different
 placed cells (a ring and a route, two routes) that come closer than 2 um:
 light would couple between them. Designed couplers sit inside one cell
-and are not affected. Port-to-port joins are allowed. It is a sanity
-check, not a foundry DRC.
+and are not affected. Port-to-port joins are allowed. The script is a
+sanity check and does not replace a foundry DRC.
 
 Layout is generated with [gdsfactory](https://gdsfactory.github.io/gdsfactory/)
 on the generic 220 nm SOI strip-waveguide PDK. The design intent lives in

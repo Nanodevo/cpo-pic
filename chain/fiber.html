@@ -26,24 +26,24 @@
 
 <h1>Stage 1: the fiber, and what it delivers</h1>
 <div class="meta">
-A 0.45% index step, one surviving mode, and the 10.4 micrometre spot that
-everything downstream has to be designed around. Includes an interactive
-solver for the exact mode, and an investigation into why the datasheet and the
-textbook disagree.
+The 0.45% index step of a single-mode fiber, its one guided mode, and the
+10.4 micrometre mode field diameter that the later stages are designed around.
+Includes an interactive solver for the exact mode and a comparison of the
+datasheet values with the textbook model.
 </div>
 
 <p>
 A thread of glass with a slightly denser thread down its middle. Light
 travelling nearly straight along that middle strikes the boundary at a very
 shallow angle, and beyond a certain shallowness it cannot cross, so it is
-reflected back in. Repeat that forever and the light is trapped, held not by a
-wall but by an index difference smaller than half a percent.
+reflected back in. Repeated along the fiber, this traps the light, with an
+index difference of less than half a percent.
 </p>
 
 <p>
-Everything in this stage is bookkeeping about two things: how shallow "shallow
-enough" is, and how wide the trapped light ends up being. The second number is
-the one that leaves this stage and constrains the next.
+This stage covers two quantities: how shallow "shallow enough" is, and how
+wide the guided light is. The second number is passed on to the next stage and
+constrains it.
 </p>
 
 <figure>
@@ -96,15 +96,15 @@ the one that leaves this stage and constrains the next.
 <line x1="377" y1="315" x2="391" y2="315" stroke="#5c6b7a" stroke-width="1.5" marker-end="url(#a1)"/>
 <line x1="552" y1="315" x2="566" y2="315" stroke="#5c6b7a" stroke-width="1.5" marker-end="url(#a1)"/>
 </svg>
-<figcaption>The core is drawn to scale and really is that small. The index step
-is not: at true scale it would be invisible.</figcaption>
+<figcaption>The core is drawn to scale. The index step is exaggerated; at true
+scale it would not be visible.</figcaption>
 </figure>
 
-<h2>NA is the index step, rewritten</h2>
+<h2>Numerical aperture and the index step</h2>
 
 <p>
-Numerical aperture is not an extra property of the fiber. It is the index
-difference expressed as an angle, and the derivation is three lines.
+Numerical aperture is the index difference expressed as an angle, not a
+separate property of the fiber. The derivation takes three lines.
 </p>
 
 <p>
@@ -125,19 +125,18 @@ using NA&sup2; = n&#8321;&sup2; &minus; n&#8322;&sup2; &asymp; 2&middot;n&#8321;
 </p>
 
 <div class="num">
-&Delta;n &asymp; 0.0067. A single-mode fiber carries light across an ocean on an
-index step of less than half a percent. That is also why it is so sensitive to
-bending: there is very little index difference holding the light in.
+&Delta;n &asymp; 0.0067. A single-mode fiber guides light across an ocean with
+an index step of less than half a percent. The small index difference is also
+the reason for its sensitivity to bending.
 </div>
 
 <div class="warn">
-The acceptance-cone picture that this derivation rests on is honest only for
-multimode fiber. A single-mode fiber has exactly one mode; there are no rays to
-accept or reject. NA survives as a useful quantity not because of the cone but
-because it feeds the next number.
+The acceptance-cone picture behind this derivation applies only to multimode
+fiber. A single-mode fiber has exactly one mode; there are no rays to accept or
+reject. NA remains a useful quantity because it enters the next number, V.
 </div>
 
-<h2>V asks how much room there is for modes</h2>
+<h2>The V number and the number of modes</h2>
 
 <p>
 Light bouncing along the core is not free to take any angle. Travelling out to
@@ -148,27 +147,26 @@ itself. Only a discrete set of angles survives, and those are the modes.
 <div class="eq">V = 2&pi; &middot; a &middot; NA / &lambda;</div>
 
 <p>
-Read it as three factors rather than a formula to memorise.
+The formula has three factors.
 <code>2&pi;/&lambda;</code> is the wavenumber, phase per micrometre.
 <code>a</code> is how far across the guide is. <code>NA</code> is the steepest
 angle allowed. Their product is how much transverse phase the guide can
-accommodate, which is exactly how much room there is for modes to fit.
+accommodate, which is how much room there is for modes to fit.
 </p>
 
 <p>
 Shrink the core, weaken the step, or lengthen the wavelength and V falls until
 only one pattern still fits. Below <strong>2.405</strong>, one. That number is
-the first zero of the Bessel function J&#8320;, which is precisely where the
-second pattern first becomes able to fit.
+the first zero of the Bessel function J&#8320;, which is where the second
+pattern first fits.
 </p>
 
 
-<h2>The modes it is excluding</h2>
+<h2>Higher-order LP modes</h2>
 
 <p>
-"Single mode" only means something once you have seen what it rules out. Each
-LP mode switches on at its own V, and ranking those cutoffs is the whole content
-of the claim.
+Each LP mode switches on at its own V. The term "single mode" is defined by
+the order of these cutoffs.
 </p>
 
 <figure>
@@ -183,22 +181,20 @@ SMF-28 at 1550 nm marked. Regenerate with <code>chain/lp_modes.py</code>.</figca
 exists only because &Delta;n is tiny. The exact solutions are messier vector
 modes called TE, TM, HE and EH. When the index step is under half a percent,
 groups of them become almost identical in propagation constant and can be added
-into these simple linearly polarized patterns. The same 0.45% that makes fiber
-fragile in a bend is what makes its mathematics tractable.
+into these simple linearly polarized patterns. The same 0.45% index step makes
+the fiber sensitive to bending and makes its mathematics tractable.
 </p>
 
 <p>
-The naming is a coordinate count. In <code>LP_lm</code>, <code>l</code> counts
+The name counts lobes and rings. In <code>LP_lm</code>, <code>l</code> counts
 azimuthal periods so the pattern has <strong>2l lobes</strong> around, and
 <code>m</code> counts radial maxima so it has <strong>m rings</strong>. LP21 has
 four lobes; LP02 is a spot with one ring around it.
 </p>
 
 <div class="num">
-2.405 is the cutoff of LP11, the two-lobed pattern. Below that V there is
-physically nowhere else for the light to go. That is what single mode asserts:
-not that light is well behaved, but that the fiber offers one shape and no
-alternative.
+2.405 is the cutoff of LP11, the two-lobed pattern. Below that V, LP01 is the
+only guided mode: the fiber supports one field shape.
 </div>
 
 <p>
@@ -208,23 +204,22 @@ exchange power easily.
 </p>
 
 <div class="warn">
-<strong>Single mode is a small lie.</strong> Every LP mode exists in two
-polarizations, so LP01 is really two modes: the same spot, polarized two ways,
-travelling at identical speeds in a perfect fiber. In a fiber nobody notices. In
-a silicon waveguide they are not equivalent at all, because a 500 by 220 nm
+<strong>Single mode means two polarization modes.</strong> Every LP mode exists
+in two polarizations, so LP01 is two modes: the same spot, polarized two ways,
+travelling at identical speeds in a perfect fiber. In a fiber this has little
+effect. In a silicon waveguide they are not equivalent, because a 500 by 220 nm
 rectangle is strongly birefringent and TE and TM behave like different
 waveguides. The fiber delivers whatever polarization it has after a few metres
-of cable, and that state drifts. Handling it is a real subsystem on the chip,
-a polarization splitter and rotator, and it is a stage 4 problem that starts
-here.
+of cable, and that state drifts. Handling it requires a subsystem on the chip,
+a polarization splitter and rotator; this is a stage 4 problem.
 </div>
 
-<h2>Marcuse turns V into a size</h2>
+<h2>Marcuse's fit for the mode size</h2>
 
 <div class="eq">w/a = 0.65 + 1.619&middot;V<sup>&minus;3/2</sup> + 2.879&middot;V<sup>&minus;6</sup></div>
 
 <p>
-This is not derived from anything. The exact mode is a Bessel function
+This formula is a fit, not a derivation. The exact mode is a Bessel function
 J&#8320; inside the core joined to a modified Bessel function K&#8320; outside,
 through an eigenvalue equation with no closed-form solution. Marcuse fitted a
 Gaussian to the exact result and published the fit, accurate to about 1% for
@@ -232,19 +227,19 @@ Gaussian to the exact result and published the fit, accurate to about 1% for
 </p>
 
 <p>
-Read the three terms as behaviour. The 0.65 is the floor: hold the mode tightly
+The three terms describe the following behaviour. The 0.65 is the floor: hold the mode tightly
 enough and it settles to a fixed fraction of the core. The
 V<sup>&minus;3/2</sup> term is the main one, the mode spreading into the
-cladding as V falls. The V<sup>&minus;6</sup> term is the panic term: approach
-cutoff and the mode balloons, which is why a fiber run too near its cutoff
-wavelength becomes hopelessly bend-sensitive.
+cladding as V falls. The V<sup>&minus;6</sup> term dominates near cutoff, where
+the mode grows rapidly, which is why a fiber run too near its cutoff wavelength
+becomes very bend-sensitive.
 </p>
 
 <p>
-Its purpose is entirely practical. Once modes are Gaussians, the coupling
-integral between two of them has a closed form. Every loss formula used later in
-this chain exists because of this one approximation, and it comes from the same
-1977 paper as those formulas.
+The fit serves a practical purpose. Once modes are Gaussians, the coupling
+integral between two of them has a closed form. The loss formulas used later in
+this chain rely on this approximation, and it comes from the same 1977 paper as
+those formulas.
 </p>
 
 <div class="warn">
@@ -273,7 +268,7 @@ Gaussian, on linear and logarithmic scales, with wavelength and NA as sliders.
 Everything in the next two sections was measured with it.
 </p>
 
-<h2>The datasheet does not agree with the model</h2>
+<h2>Datasheet and model compared</h2>
 
 <p>
 Corning's SMF-28 datasheet gives core diameter 8.2 &micro;m, NA 0.14, and mode
@@ -288,7 +283,7 @@ against a specified 10.4 &micro;m. The model is 11% low.
 </div>
 
 <p>
-Worse, the same datasheet contains a second number that can be checked
+The same datasheet contains a second number that can be checked
 independently: the cable cutoff wavelength, specified at 1260 nm or below.
 Cutoff means V = 2.405, so
 </p>
@@ -296,12 +291,12 @@ Cutoff means V = 2.405, so
 <div class="eq">&lambda;c = 2&pi; &middot; a &middot; NA / 2.405 = 2&pi; &times; 4.1 &times; 0.14 / 2.405 = 1500 nm</div>
 
 <p>
-1500 nm would mean SMF-28 is not single mode at 1310, and it plainly is, since
-the entire access network runs on it there. So NA = 0.14 is not merely imprecise
-for mode calculations; it is contradicted by another line on its own datasheet.
+1500 nm would mean SMF-28 is not single mode at 1310 nm, but it is, since the
+access network runs on it at that wavelength. NA = 0.14 is therefore contradicted
+by another line of the same datasheet.
 </p>
 
-<h3>Two independent routes to the real NA</h3>
+<h3>Two independent estimates of the NA</h3>
 
 <p>
 Neither route uses the quoted NA. Both use a different specified quantity and
@@ -337,7 +332,7 @@ as a design input. Measure it under the convention your model needs, or design
 against a number whose provenance you know.
 </p>
 
-<h2>Why bends matter</h2>
+<h2>Bend loss</h2>
 
 <p>
 The mode extends beyond the core. Now bend the fiber. The whole mode must travel
@@ -349,19 +344,17 @@ cladding, which it cannot. That portion stops being guided and radiates away.
 </p>
 
 <div class="num">
-Bend loss is the tail being amputated. The further the mode extends from the
-core, the sooner the amputation begins, which is why the same fiber bends worse
-at 1550 nm than at 1310 nm.<br><br>
+In a bend, the outer part of the mode's tail is lost to radiation. The further
+the mode extends from the core, the sooner this loss begins, which is why the
+same fiber bends worse at 1550 nm than at 1310 nm.<br><br>
 Solved with NA = 0.118, the fraction of guided power travelling outside the core
-is <strong>19% at 1310 nm and 27% at 1550 nm</strong>. Same core, same glass,
-half as much again outside it.
+is <strong>19% at 1310 nm and 27% at 1550 nm</strong>.
 </div>
 
 <p>
-This is also where the Gaussian approximation fails hardest. On a logarithmic
-plot the true mode falls off along a straight line, dying as
-exp(&minus;r), while the Gaussian curves away downward, dying as
-exp(&minus;r&sup2;). By 20 &micro;m they differ by orders of magnitude.
+The Gaussian approximation is least accurate here. On a logarithmic plot the
+true mode falls off along a straight line, decaying as exp(&minus;r), while the
+Gaussian curves away downward, decaying as exp(&minus;r&sup2;). By 20 &micro;m they differ by orders of magnitude.
 </p>
 
 <div class="warn">
@@ -389,11 +382,11 @@ difference to the bend-loss mechanism above.</li>
 <h2>Check yourself</h2>
 
 <details><summary>Why is the mode wider than the core?</summary>
-<p>Because the core does not contain the light, it steers it. Guiding is by a
-0.45% index difference, not a wall, and a substantial fraction of the power
+<p>Because the core guides the light without containing all of it. Guiding
+comes from a 0.45% index difference, and a substantial fraction of the power
 travels in the cladding. If a calculation gives w/a below 1, it is wrong.</p></details>
 
-<details><summary>What does the number 2.405 actually come from?</summary>
+<details><summary>Where does the number 2.405 come from?</summary>
 <p>It is the first zero of the Bessel function J&#8320;. Solving Maxwell's
 equations in a cylinder gives Bessel functions in the core and modified Bessel
 functions in the cladding, and that root is where the second mode first becomes
@@ -416,7 +409,7 @@ solvers and overlap integrals, or the analytic Gaussian approximation.</p></deta
 
 <h2>What stage 1 hands to stage 2</h2>
 
-<p>Two things, and they are the entire interface:</p>
+<p>The interface consists of two items:</p>
 
 <ol class="steps">
 <li>A mode of <strong>10.4 &micro;m MFD</strong> arrives at the polished glass

@@ -35,10 +35,10 @@
 
 <h1>From Maxwell to bend loss</h1>
 <div class="meta">
-The complete derivation, in thirteen steps, with what each one means. Nothing is
-assumed except Maxwell's equations and one approximation about weakly guiding
-materials, which is named where it is used. The result is a formula that
-predicts why a glass waveguide needs a centimetre to turn and a silicon one
+The derivation of bend loss in thirteen steps, with the meaning of each step.
+It starts from Maxwell's equations and uses one approximation about weakly
+guiding materials, which is named where it is used. The resulting formula
+explains why a glass waveguide needs a centimetre to turn and a silicon one
 needs five micrometres.
 </div>
 
@@ -72,8 +72,8 @@ needs five micrometres.
 &nabla;&times;<strong>E</strong> = &minus;&part;<strong>B</strong>/&part;t
 &nabla;&times;<strong>H</strong> = <strong>J</strong><sub>f</sub> + &part;<strong>D</strong>/&part;t</div><span class="eqno">(1)</span></div>
 <p>
-Four equations, and none of them mention a material. The material enters through
-two definitions and one assumption.
+None of the four equations contains a material property. The material enters
+through two definitions and one assumption.
 </p>
 <div class="eqwrap"><div class="eq">definitions:    <strong>D</strong> &equiv; &epsilon;&#8320;<strong>E</strong> + <strong>P</strong>        <strong>H</strong> &equiv; <strong>B</strong>/&mu;&#8320; &minus; <strong>M</strong>
 assumption:     <strong>P</strong> = &epsilon;&#8320;&middot;&chi;&middot;<strong>E</strong>      (linear, isotropic, instantaneous)</div><span class="eqno">(2)</span></div>
@@ -102,33 +102,33 @@ and with &epsilon;<sub>r</sub> = 1 + &chi; = n&sup2;, the two curl equations bec
 <strong>D</strong> = &epsilon;&#8320;(1+&chi;)<strong>E</strong> the wave speed
 comes out as v = c/&radic;&epsilon;<sub>r</sub>, and the refractive index is
 <em>defined</em> as n = c/v. So the index is the square root of the permittivity,
-evaluated at the same frequency. Quoting a handbook's static value is the classic
-error: water is 80 at DC and 1.77 at optical, because whole molecules can rotate
+evaluated at the same frequency. A common error is to quote a handbook's static
+value: water is 80 at DC and 1.77 at optical, because whole molecules can rotate
 at low frequency and cannot at 10<sup>14</sup> Hz.
 </div>
 </div>
 
 <div class="step">
 <span class="n">Step 2</span>
-<h2>Four equations become one</h2>
+<h2>Reduction to one wave equation</h2>
 <p>Take the curl of Faraday's law and substitute Amp&egrave;re's:</p>
 <div class="eqwrap"><div class="eq">&nabla;&times;(&nabla;&times;<strong>E</strong>) = &minus;&mu;&#8320;&epsilon;&#8320;n&sup2;&middot;&part;&sup2;<strong>E</strong>/&part;t&sup2;</div><span class="eqno">(4)</span></div>
 <p>and use the vector identity</p>
 <div class="eqwrap"><div class="eq">&nabla;&times;(&nabla;&times;<strong>E</strong>) = &nabla;(&nabla;&middot;<strong>E</strong>) &minus; &nabla;&sup2;<strong>E</strong></div><span class="eqno">(5)</span></div>
 <p>
-The awkward piece is &nabla;&middot;<strong>E</strong>. It is not zero here,
+The remaining term is &nabla;&middot;<strong>E</strong>. It is not zero here,
 because n varies with position:
 &nabla;&middot;(n&sup2;<strong>E</strong>) = 0 gives
 &nabla;&middot;<strong>E</strong> = &minus;<strong>E</strong>&middot;&nabla;(ln n&sup2;).
 </p>
 <div class="eqwrap"><div class="eq">&nabla;&sup2;<strong>E</strong> + &nabla;( <strong>E</strong>&middot;&nabla;ln n&sup2; ) = (n&sup2;/c&sup2;)&middot;&part;&sup2;<strong>E</strong>/&part;t&sup2;</div><span class="eqno">(6)</span></div>
 <div class="means">
-<b>The one approximation in this whole derivation.</b> If the index varies weakly,
+<b>The weak-guidance approximation.</b> If the index varies weakly,
 the middle term is negligible and the vector components of <strong>E</strong> stop
 coupling to each other. Each Cartesian component then satisfies the same scalar
-equation and you may forget that light is a vector field.
+equation and the vector character of the field can be ignored.
 <br><br>
-At &Delta;n/n = 0.45% in a fiber this is excellent, and it is what licenses the LP
+At &Delta;n/n = 0.45% in a fiber this is excellent, and it is the basis of the LP
 modes<sup class="cite"><a href="references.html#r1">[1]</a></sup>. At &Delta;n/n &asymp; 1 in a silicon waveguide it is not, which is why
 silicon needs a full vector solver and has no LP modes.
 </div>
@@ -136,7 +136,7 @@ silicon needs a full vector solver and has no LP modes.
 
 <div class="step">
 <span class="n">Step 3</span>
-<h2>One frequency at a time</h2>
+<h2>Single frequency: the Helmholtz equation</h2>
 <p>
 Write <strong>E</strong>(<strong>r</strong>,t) = <strong>E</strong>(<strong>r</strong>)&middot;e<sup>i&omega;t</sup>,
 so &part;&sup2;/&part;t&sup2; &rarr; &minus;&omega;&sup2;, and define
@@ -153,7 +153,7 @@ different boundary conditions.
 
 <div class="step">
 <span class="n">Step 4</span>
-<h2>What &nabla;&sup2; means</h2>
+<h2>The Laplacian</h2>
 <p>
 It is not the divergence squared. It is the divergence <em>of</em> the gradient,
 &nabla;&sup2;f &equiv; &nabla;&middot;(&nabla;f), which in Cartesian coordinates
@@ -176,15 +176,15 @@ wave. It is the continuum limit of a chain of masses on springs.
 
 <div class="step">
 <span class="n">Step 5</span>
-<h2>Choose coordinates that match the geometry</h2>
+<h2>Cylindrical coordinates</h2>
 <p>In cylindrical coordinates (r, &phi;, z) the Laplacian is</p>
 <div class="eqwrap"><div class="eq">&nabla;&sup2; = &part;&sup2;/&part;r&sup2; + (1/r)&middot;&part;/&part;r + (1/r&sup2;)&middot;&part;&sup2;/&part;&phi;&sup2; + &part;&sup2;/&part;z&sup2;</div><span class="eqno">(8)</span></div>
 <p>
-The (1/r)&middot;&part;/&part;r term is not decoration: a cylindrical shell's area
+The (1/r)&middot;&part;/&part;r term has a physical meaning: a cylindrical shell's area
 grows as r, so an outward-moving wave thins out, and that term encodes it.
 </p>
 <div class="means">
-<b>Now the fork that decides everything.</b> Which coordinate is the propagation
+<b>The choice of propagation direction.</b> Which coordinate is the propagation
 direction?
 <br><br>
 <b>Fiber:</b> light runs along z. Separating
@@ -200,27 +200,26 @@ r&sup2;, so the confinement term <b>depends on position</b>.
 bend:   d&sup2;E/dr&sup2; + (1/r)dE/dr + [ k&#8320;&sup2;n&sup2;(r) &minus; &nu;&sup2;/r&sup2; ]E = 0</div><span class="eqno">(9)</span></div>
 <div class="means">
 The fiber equation has constant coefficients in the bracket, gives Bessel
-functions, and has genuinely bound modes. That is where J&#8320; and the cutoff
+functions, and has bound modes. That is where J&#8320; and the cutoff
 at 2.405 came from.
 <br><br>
 The bend equation has a confinement term that <b>weakens as you move outward</b>.
-Everything that follows is a consequence of that single difference.
+The rest of the derivation follows from this difference.
 </div>
 </div>
 
 <div class="step">
 <span class="n">Step 6</span>
-<h2>Straighten the bend exactly</h2>
+<h2>Conformal transformation to a straight guide</h2>
 <p>Substitute a logarithmic stretch of the radial coordinate:</p>
 <div class="eqwrap"><div class="eq">u = R&middot;ln(r/R)      so   r = R&middot;e<sup>u/R</sup>,   u = 0 on the guide axis</div><span class="eqno">(10)</span></div>
 <p>Then du/dr = R/r = e<sup>&minus;u/R</sup>, and the two radial terms become</p>
 <div class="eqwrap"><div class="eq">d&sup2;/dr&sup2;     = e<sup>&minus;2u/R</sup>&middot;[ d&sup2;/du&sup2; &minus; (1/R)&middot;d/du ]
 (1/r)&middot;d/dr = e<sup>&minus;2u/R</sup>&middot;(1/R)&middot;d/du</div><span class="eqno">(11)</span></div>
 <div class="num">
-Add them and the first-derivative terms <strong>cancel exactly</strong>. That
-cancellation is why the logarithm is the right substitution and not one arbitrary
-choice among many: it is the map that removes the cylindrical geometry
-completely.
+Add them and the first-derivative terms <strong>cancel exactly</strong>. This
+cancellation is why the logarithm is the right substitution: it removes the
+cylindrical geometry completely.
 </div>
 <p>
 With &beta; &equiv; &nu;/R the centrifugal term becomes
@@ -236,16 +235,16 @@ has been converted into a rising index.
 
 <div class="step">
 <span class="n">Step 7</span>
-<h2>A bent waveguide has no bound modes at all</h2>
+<h2>Absence of bound modes in a bend</h2>
 <p>
 n<sub>eq</sub> = n&middot;e<sup>u/R</sup> grows without bound. So however gently
 you bend, at some finite distance the tilted cladding index rises above
 n<sub>eff</sub>, and beyond that point the field oscillates rather than decays.
 </p>
 <div class="num">
-<strong>Every bend leaks.</strong> Not because of roughness, imperfect
-fabrication or a bad process, but because of the geometry. Bend loss is a
-theorem, and the only question anyone can ask is how much.
+<strong>Every bend leaks.</strong> The loss follows from the geometry, not from
+roughness, imperfect fabrication or a bad process; only its size remains to be
+calculated.
 </div>
 </div>
 
@@ -262,7 +261,7 @@ where n = n&#8322; and u &gt; a:
 <div class="means">
 &gamma; is the decay rate of the straight guide's evanescent tail. At u = 0 the
 field decays exactly as it would in a straight guide; moving outward, the bend
-term <b>eats into that decay linearly</b>, until the field stops decaying at all.
+term <b>reduces that decay linearly</b>, until the field stops decaying.
 <br><br>
 This is a <b>linear potential</b>, whose solutions are Airy functions. It is the
 same equation as a particle in a uniform field tunnelling out through a
@@ -273,7 +272,7 @@ mathematics.
 
 <div class="step">
 <span class="n">Step 9</span>
-<h2>Where it stops decaying</h2>
+<h2>The turning point</h2>
 <p>Set the bracket to zero:</p>
 <div class="eqwrap"><div class="eq">x<sub>t</sub> = &gamma;&sup2;&middot;R / (2&middot;k&#8320;&sup2;&middot;n&#8322;&sup2;)</div><span class="eqno">(15)</span></div>
 <p>
@@ -282,13 +281,14 @@ and since &gamma;&sup2; = k&#8320;&sup2;(n<sub>eff</sub>&sup2; &minus; n&#8322;&
 </p>
 <div class="eqwrap"><div class="eq">x<sub>t</sub> = R&middot;(n<sub>eff</sub> &minus; n&#8322;)/n&#8322;</div><span class="eqno">(16)</span></div>
 <div class="means">
-<b>The same answer from a completely different argument.</b> Light at transverse
+<b>The same result from a kinematic argument.</b> Light at transverse
 position x must travel around a radius R + x, so it needs a phase velocity higher
 by a factor (1 + x/R). At x<sub>t</sub> that required velocity equals the speed of
-light in the cladding, and beyond it the light would have to outrun light.
+light in the cladding, and beyond it the light would have to travel faster than
+light in the cladding.
 <br><br>
-Two independent routes, a wave equation and a kinematic argument, landing on the
-same expression. That is the check that tells you neither is nonsense.
+Two independent routes, a wave equation and a kinematic argument, give the
+same expression, which is a check on both.
 </div>
 </div>
 
@@ -308,18 +308,18 @@ integral runs from the core edge out to the turning point:
 
 <div class="step">
 <span class="n">Step 11</span>
-<h2>The famous limit</h2>
+<h2>The small-core limit</h2>
 <p>If the core is small compared with the caustic distance, the bracket goes to one:</p>
 <div class="eqwrap"><div class="eq">I &rarr; (4/3)&middot;&gamma;&middot;x<sub>t</sub> = (2/3)&middot;&gamma;&sup3;&middot;R / &beta;&sup2;</div><span class="eqno">(20)</span></div>
 <div class="num">
 That is <strong>Marcuse's 1976 curvature-loss exponent</strong><sup class="cite"><a href="references.html#r3">[3]</a></sup>, obtained from
-nothing but a coordinate change and a tunnelling integral.
+a coordinate change and a tunnelling integral.
 </div>
 </div>
 
 <div class="step">
 <span class="n">Step 12</span>
-<h2>What it predicts</h2>
+<h2>Numbers for the glass guide</h2>
 <p>
 For the ion-exchanged glass guide at &Delta;n = 0.005, V = 2.0 and 1550 nm, which
 gives a = 4.03 &micro;m, n<sub>eff</sub> = 1.5021 and &gamma; = 0.320 &micro;m<sup>&minus;1</sup>:
@@ -332,16 +332,15 @@ gives a = 4.03 &micro;m, n<sub>eff</sub> = 1.5021 and &gamma; = 0.320 &micro;m<s
 <tr><td>25 mm</td><td>34.7 &micro;m</td><td>0.116</td><td>12.31</td><td>14.78</td><td>4.5 &times; 10<sup>&minus;6</sup></td></tr>
 </table>
 <div class="warn">
-<strong>The famous limit does not apply here.</strong> a/x<sub>t</sub> is 0.19,
+<strong>The small-core limit does not apply here.</strong> a/x<sub>t</sub> is 0.19,
 not small, and Marcuse's asymptotic form overstates the exponent by 2.4, a factor
 of eleven in leakage. His formula was written for fibers, where the core is tiny
-compared with the caustic distance. Knowing when a famous formula does not apply
-is worth more than knowing the formula.
+compared with the caustic distance.
 </div>
 <div class="num">
 Every extra 5 mm of radius buys about <strong>12.7 dB</strong>, a factor of
-eighteen, and it stays almost exactly that across the range. That is what
-"exponential in R" means in engineering units.
+eighteen, and it stays almost exactly that across the range. This is the
+exponential dependence on R expressed in decibels.
 </div>
 <figure>
 <img src="img/bend-loss-curve.png" alt="Relative leakage against bend radius on log-log axes for silicon, silicon nitride and ion-exchanged glass, showing three near-vertical cliffs separated by four orders of magnitude in radius" style="width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff">
@@ -366,11 +365,12 @@ Holding loss constant therefore gives
 and the radius grows 2.8&times;.</li>
 <li><strong>&gamma; &prop; k&#8320; = 2&pi;/&lambda;.</strong> Longer wavelength
 gives smaller &gamma; gives worse bends, which is why the same fiber bends worse
-at 1550 nm than at 1310 nm. It is the same fact as more power in the cladding.</li>
+at 1550 nm than at 1310 nm. It is the same effect as the larger share of power
+in the cladding.</li>
 </ol>
 </div>
 
-<h2>The whole thing on one page</h2>
+<h2>Summary of the derivation</h2>
 
 <div class="eqwrap"><div class="eq">1.  Maxwell + (D = &epsilon;&#8320;E + P) + (P = &epsilon;&#8320;&chi;E)
 2.  curl of curl, drop the &nabla;(E&middot;&nabla;ln n&sup2;) term   [weak guidance]
@@ -397,7 +397,7 @@ about geometry rather than about the material.</p></details>
 cylindrical geometry completely and leaving a clean straight-guide equation. A
 linear shift leaves residual terms behind.</p></details>
 
-<details><summary>Where exactly does the difference between a fiber and a bend enter?</summary>
+<details><summary>Where does the difference between a fiber and a bend enter?</summary>
 <p>Step 5. Propagating along z gives a constant &minus;&beta;&sup2; in the
 bracket; propagating around &phi; gives &minus;&nu;&sup2;/r&sup2;, which depends
 on position. A constant means bound modes; a position-dependent term means leaky

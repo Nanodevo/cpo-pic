@@ -26,12 +26,12 @@
 
 <h1>Stage 2: waveguides in the glass</h1>
 <div class="meta">
-A waveguide made by changing glass that was already there, not by depositing
-anything. Why its index contrast has to be small, how diffusion decides its
-shape, and what the joint with the fiber actually costs.
+Ion-exchanged waveguides, made by changing the composition of existing glass
+without depositing material. Why their index contrast has to be small, how
+diffusion sets their shape, and the loss at the joint with the fiber.
 </div>
 
-<h2>The process, and what is missing from it</h2>
+<h2>The ion-exchange process</h2>
 
 <figure>
 <img src="img/iox-process.svg" alt="Three panels showing masked ion exchange in a molten salt bath, the graded index profile it leaves at the surface, and the buried near-circular profile after field-assisted burial" style="width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff">
@@ -40,10 +40,10 @@ any point.</figcaption>
 </figure>
 
 <p>
-Look at what is not in that picture: no deposition, no etching, no second
-material. An alkali ion sitting in the glass network, usually sodium, is
-swapped for a larger one from a molten salt bath, and the region where that
-happened has a slightly higher refractive index. That is the entire process.
+The process involves no deposition, no etching and no second material. An
+alkali ion in the glass network, usually sodium, is swapped for a larger one
+from a molten salt bath, and the exchanged region has a slightly higher
+refractive index.
 </p>
 
 <p>
@@ -54,7 +54,7 @@ sodium gives ten times more, at the cost of optical loss and silver chemistry
 that has to be controlled.
 </p>
 
-<h2>The small &Delta;n is the entire point</h2>
+<h2>Index contrast</h2>
 
 <table>
 <tr><th></th><th>index contrast</th><th>mode size</th></tr>
@@ -64,35 +64,34 @@ that has to be controlled.
 </table>
 
 <div class="num">
-A twenty-fold jump in mode size sits between the fiber and the chip, and it
-cannot be crossed in one step without enormous coupling loss. Glass is the
-intermediate rung. <strong>The bridge is a mode-size transformer</strong>, and
-the reason it can be one is that ion exchange produces exactly the weak guiding
-a fiber-sized mode needs.
+Between the fiber and the chip the mode size changes twenty-fold, which cannot
+be done in one step without large coupling loss. The glass is the intermediate
+step. <strong>The bridge is a mode-size transformer</strong>, which works because
+ion exchange produces the weak guiding a fiber-sized mode needs.
 </div>
 
-<h2>It is a diffusion process</h2>
+<h2>Ion exchange as diffusion</h2>
 
 <p>
 The concentration of the incoming ion obeys Fick's second law, with the added
 complication that the diffusivity depends on local concentration, since the two
-species move at different rates and drag one another. The scaling that matters
-is the familiar one:
+species move at different rates and drag one another. The relevant scaling
+is:
 </p>
 
 <div class="eq">depth &prop; &radic;(D &middot; t)&nbsp;&nbsp;&nbsp;&nbsp;D = D&#8320; &middot; exp(&minus;Ea / kT)</div>
 
 <p>
 Depth is set by time and temperature, and quadrupling the time only doubles the
-depth. Typical exchanges run for hours at a few hundred degrees. Same arithmetic
-as a dopant drive-in, and the same Arrhenius sensitivity: a few degrees of
-furnace error moves the waveguide.
+depth. Typical exchanges run for hours at a few hundred degrees. The arithmetic
+is the same as for a dopant drive-in, with the same Arrhenius sensitivity: a few
+degrees of furnace error moves the waveguide.
 </p>
 
-<h3>The waveguide is wider than the mask opening</h3>
+<h3>Lateral diffusion under the mask</h3>
 
 <p>
-Diffusion has no sense of direction. Ions entering through an opening of width
+Diffusion is isotropic. Ions entering through an opening of width
 W spread sideways under the mask at very nearly the rate they travel downward,
 so by the time the front reaches depth d it has also crept about 0.8d under
 each mask edge:
@@ -111,11 +110,12 @@ guide 8 &micro;m across diffused 5 &micro;m deep, the opening is a couple of
 micrometres, not eight.</li>
 <li><strong>Depth and width are not independent.</strong> One exchange has one
 knob, the product of time and temperature, and it moves both at once. The
-aspect ratio is set by the physics; only the overall scale is yours.</li>
-<li><strong>Which is why burial is a separate step.</strong> Field-assisted
-burial is not a nicety, it is the second degree of freedom. It moves the guide
-down and reshapes it toward circular, giving back some of the control that
-isotropic diffusion took away.</li>
+aspect ratio is set by the diffusion; only the overall scale can be
+chosen.</li>
+<li><strong>Burial is therefore a separate step.</strong> Field-assisted
+burial adds a second degree of freedom: it moves the guide down and reshapes it
+toward circular, restoring some of the control that isotropic diffusion
+removes.</li>
 </ol>
 
 <div class="warn">
@@ -124,7 +124,7 @@ surface. Half a mode, cut off flat, couples badly to a round fiber mode, and it
 sits where surface scattering can reach it.
 </div>
 
-<h2>Three knobs, nearly orthogonal</h2>
+<h2>Process parameters and what they set</h2>
 
 <table>
 <tr><th>Knob</th><th>Sets</th></tr>
@@ -136,8 +136,8 @@ sits where surface scattering can reach it.
 <p>
 Temperature controls how far the ions get, not how many of them swap. Surface
 concentration, and therefore &Delta;n, is fixed by the melt composition however
-hot the furnace is. To halve &Delta;n you do not change the furnace program, you
-dilute the bath with sodium nitrate so the two species compete and fewer sites
+hot the furnace is. To halve &Delta;n, the bath is diluted with sodium nitrate
+(the furnace program stays the same), so the two species compete and fewer sites
 end up exchanged. The partition between melt and glass follows an equilibrium
 with its own selectivity coefficient rather than a straight line, so the exact
 ratio comes from calibration rather than from a formula.
@@ -150,13 +150,13 @@ away. That is a source of drift, not a control knob.
 </div>
 
 <p>
-This near-independence is the whole reason glass ion exchange is used for
-fiber-matched waveguides. The index contrast can be dialled to fit a fiber mode
-without giving up control of the geometry. In silicon, &Delta;n is whatever
-silicon and oxide happen to be.
+This near-independence is the main reason glass ion exchange is used for
+fiber-matched waveguides. The index contrast can be set to fit a fiber mode
+without giving up control of the geometry. In silicon, &Delta;n is fixed by the
+indices of silicon and oxide.
 </p>
 
-<h2>The joint: only the mode matters</h2>
+<h2>The fiber-to-glass joint</h2>
 
 <figure>
 <img src="img/fiber-glass-joint.svg" alt="Side view of a fiber butt-coupled to the polished edge of a glass substrate through index-matching adhesive, with end-on views of both modes drawn to the same scale" style="width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff">
@@ -187,13 +187,13 @@ misalignment
 </div>
 
 <p>
-Against a 0.5 dB budget for the entire connection, that design is dead before a
-single micrometre of tolerance has been spent. And the obvious fix does not
-work: forcing the core to match the fiber's 4.1 &micro;m at &Delta;n = 0.01
+Against a 0.5 dB budget for the whole connection, this design uses almost all
+of the budget before any alignment tolerance is included. Matching the core
+size does not help: forcing the core to match the fiber's 4.1 &micro;m at &Delta;n = 0.01
 gives V = 2.88, so the guide is no longer single mode.
 </p>
 
-<h3>a and w are not independent</h3>
+<h3>Core radius and mode radius</h3>
 
 <p>
 Once V is fixed, w/a is fixed, because that is what Marcuse's formula says.
@@ -203,17 +203,17 @@ Substituting the cutoff condition into it eliminates the core radius entirely:
 <div class="eq">w_max = 1.099 &times; 2.405 &times; &lambda; / (2&pi;&middot;NA) = 0.652 / NA&nbsp;&nbsp;(&micro;m, at &lambda; = 1.55 &micro;m)</div>
 
 <div class="num">
-The largest single-mode spot you can make depends only on NA. Widen the guide
-and you must weaken it by the same factor or it stops being single mode. So the
-knob is not size, it is &Delta;n, and it goes <strong>down</strong>.
+The largest single-mode spot depends only on NA. A wider guide must be weaker
+by the same factor to remain single mode. The design parameter is therefore
+&Delta;n, and it has to go <strong>down</strong>.
 </div>
 
 <p>
-Match w and match V, and a matches automatically. The real design freedom is
-which V to operate at. Not the cutoff, where a few degrees of furnace drift tips
-the bridge into carrying a second mode, and not far below it, where the guide
-becomes too weakly confining to route. Around V = 2.0, which is where SMF-28
-itself sits.
+If w and V match, a matches as well. The remaining design choice is the
+operating V: not at cutoff, where a few degrees of furnace drift tips the bridge
+into carrying a second mode, and not far below it, where the guide becomes too
+weakly confining to route, but around V = 2.0, which is where SMF-28 itself
+sits.
 </p>
 
 <h2>The design loop</h2>
@@ -227,15 +227,15 @@ itself sits.
 7. if the routing will not fit, go back to 2</div>
 
 <p>
-Step 7 is what makes this engineering rather than arithmetic. Coupling pushes
-&Delta;n down, routing pushes it up, and the design sits where they meet.
+Step 7 closes the loop: coupling pushes &Delta;n down, routing pushes it up,
+and the design sits where the two meet.
 </p>
 
-<h2>What Corning actually reports</h2>
+<h2>Published results</h2>
 
 <p>
-Their published figures, which are worth holding against the derivation above.
-The ion-exchanged waveguides were "designed to match the mode field of a Corning
+Corning's published figures can be compared with the derivation above. The
+ion-exchanged waveguides were "designed to match the mode field of a Corning
 SMF-28 Ultra Optical Fiber at 1310 nm", with propagation loss below
 <strong>0.1 dB/cm</strong>. Fiber-to-waveguide coupling loss is quoted at
 <strong>0.3 dB with air above the guide and 0.1 dB with an index-matched
@@ -243,24 +243,25 @@ adhesive top cladding</strong> at 1310 nm, rising to 0.6 and 0.2 dB at 1550 nm.
 </p>
 
 <div class="num">
-Three times the loss, from nothing but what sits above the waveguide. Air makes
-the mode asymmetric and pulls it out of shape; matching the index restores
-something the fiber recognises. The adhesive in the drawing is optics, not glue.
+The loss is three times higher with air above the waveguide than with an
+index-matched adhesive. Air makes the mode asymmetric; an index-matched top
+cladding gives a more symmetric mode that matches the fiber mode better. The
+adhesive is part of the optical design.
 </div>
 
 <div class="warn">
 Their work is at <strong>1310 nm</strong>; the numbers derived above are at
 1550 nm. The method is identical but the values are not: SMF-28 has MFD
 9.2 &micro;m at 1310 rather than 10.4, and V near 2.3 rather than 2.0. Do not
-quote the 1550 nm figures as theirs. Datacenter optics live in the O band
+quote the 1550 nm figures as theirs. Datacenter optics operate in the O band
 because standard fiber has near-zero chromatic dispersion at 1310 nm, and over
 short reaches dispersion at high baud rate constrains the link more than loss
 does.
 </div>
 
-<h3>And 0.1 dB is not zero</h3>
+<h3>Remaining loss contributions</h3>
 
-<p>With &Delta;n chosen perfectly there is still residual loss from:</p>
+<p>With an optimal &Delta;n there is still residual loss from:</p>
 
 <ol class="steps">
 <li><strong>ellipticity</strong>, since diffusion makes the guide wider than
@@ -274,19 +275,19 @@ waveguide one</li>
 </ol>
 
 
-<h2>Bending: why the board is a board</h2>
+<h2>Bend loss</h2>
 
 <p>
 A bend of radius R is mathematically equivalent to a <em>straight</em> waveguide
 whose refractive index is tilted. This is a conformal transformation, not an
-approximation of convenience: all the curvature disappears into a ramp.
+ad hoc approximation: the curvature is replaced by an index ramp.
 </p>
 
 <div class="eq">n_eq(x) = n(x) &middot; (1 + x/R)</div>
 
 <p>
-with x measured outward from the centre of the bend. Everything then follows by
-inspection. The mode has one effective index. Out on the tilted cladding the
+with x measured outward from the centre of the bend. The rest follows from
+this picture. The mode has one effective index. Out on the tilted cladding the
 index climbs, and where it climbs to meet n_eff the light is no longer
 travelling through a medium slower than itself, so it stops being bound:
 </p>
@@ -303,13 +304,13 @@ constant b at V = 2.0.</figcaption>
 
 <p>The full derivation from Maxwell's equations, in thirteen steps with what each one means, is on its own page: <a href="bend-derivation.html">From Maxwell to bend loss</a>.</p>
 
-<h3>Bend loss is tunnelling</h3>
+<h3>Bend loss as tunnelling</h3>
 
 <p>
 Between the edge of the core and x_c the field is evanescent; beyond it the
 field propagates freely. That is a potential barrier with a continuum on the far
-side, and the mode leaks through it exactly as an electron leaks out of a
-quantum well. Substituting the tilted index into the scalar wave equation gives
+side, and the mode leaks through it as an electron leaks out of a quantum
+well. Substituting the tilted index into the scalar wave equation gives
 a <strong>linear potential</strong>, whose solutions are Airy functions:
 </p>
 
@@ -319,8 +320,8 @@ a <strong>linear potential</strong>, whose solutions are Airy functions:
 where <code>&gamma;&sup2; = &beta;&sup2; &minus; k&#8320;&sup2;n&#8322;&sup2;</code>
 is the ordinary cladding decay constant of the straight guide. The bracket
 vanishes at <code>x_t = &gamma;&sup2;R/(2k&#8320;&sup2;n&#8322;&sup2;)</code>,
-which reduces to the same x_c as the geometric argument gives. The wave equation
-and the picture agree, which is the first thing to check.
+which reduces to the same x_c as the geometric argument gives, so the wave
+equation and the geometric picture agree.
 </p>
 
 <p>
@@ -337,11 +338,10 @@ curvature-loss result, derived here from the conformal picture alone.
 </div>
 
 <p>
-Exponential means a cliff rather than a slope. Increase R slightly and the loss
-falls by orders of magnitude; decrease it slightly and the guide hemorrhages.
-That is why every platform is specified with a <strong>minimum bend
-radius</strong> rather than a loss-versus-radius curve: the curve exists but only
-one point on it is useful.
+Because the dependence is exponential, a small increase of R lowers the loss by
+orders of magnitude, and a small decrease raises it by as much. This is why each
+platform is specified with a <strong>minimum bend radius</strong> rather than a
+loss-versus-radius curve: the curve exists, but only one point on it is used.
 </p>
 
 <h3>How it scales with &Delta;n</h3>
@@ -370,13 +370,13 @@ Halving &Delta;n multiplies the required bend radius by 2^1.5, about
 
 <p>
 The last row is checkable against everyday objects: the minimum bend radius
-printed on any fiber patch cord is this physics and nothing else. And
-bend-insensitive fiber works by placing a low-index trench in the cladding just
-outside the core, which pushes the cladding index down exactly where the tilt is
-trying to bring it up, moving x_c outward and widening the barrier.
+printed on a fiber patch cord comes from this physics. Bend-insensitive fiber
+works by placing a low-index trench in the cladding just outside the core, which
+lowers the cladding index where the tilt raises it, moving x_c outward and
+widening the barrier.
 </p>
 
-<h3>What that looks like at true scale</h3>
+<h3>The bend at true scale</h3>
 
 <figure>
 <img src="img/bend-in-context.svg" alt="A 15 mm radius bend drawn at true scale, where the waveguide is thinner than the drawn line, with a callout magnified 250 times showing the core, the barrier and the caustic 21 micrometres out" style="width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff">
@@ -386,9 +386,9 @@ the arc departs from a straight line by 54 nm over 80 &micro;m of length.</figca
 </figure>
 
 <div class="num">
-The light never encounters a bend. Locally it sees a straight waveguide whose
-cladding index rises very slightly outward, and that tilt is the entire physical
-content of the curvature. Bend loss is a slow bleed: a 90&deg; turn at 15 mm is
+Locally the light sees a straight waveguide whose cladding index rises very
+slightly outward; this tilt represents the whole effect of the curvature. Bend
+loss accumulates slowly: a 90&deg; turn at 15 mm is
 23.6 mm of guide, roughly 290 of these windows in a row, each leaking a little
 through a barrier four core radii wide.
 </div>
@@ -399,29 +399,29 @@ through a barrier four core radii wide.
 Twenty-four channels leaving an MPO connector and fanning out to a die footprint
 need S-bends, and each costs a centimetre or two of substrate. The coupling
 requirement set &Delta;n, &Delta;n set the bend radius, and the bend radius set
-the physical size of the assembly. <strong>The glass part of a co-packaged
-optics package is a board rather than a chip because of one number at the fiber
-joint.</strong>
+the physical size of the assembly. <strong>The &Delta;n required at the fiber
+joint therefore gives the glass part of a co-packaged optics package the size of
+a board rather than a chip.</strong>
 </p>
 
 <h2>What limits propagation loss</h2>
 
 <p>
-Corning report below 0.1 dB/cm at 1310 nm. Worth placing that between the two
-things you already know: an etched silicon waveguide runs a few dB/cm, and
+Corning report below 0.1 dB/cm at 1310 nm. For comparison, an etched silicon
+waveguide runs a few dB/cm, and
 optical fiber runs 0.2 dB per <em>kilometre</em>. So an ion-exchanged glass guide
 is roughly twenty times better than silicon and four orders of magnitude worse
 than fiber.
 </p>
 
 <p>
-The reason it beats silicon is the same fact that opened this stage:
-<strong>there are no etched sidewalls</strong>. In an etched waveguide the
+It has lower loss than silicon for the reason given at the start of this
+stage: <strong>there are no etched sidewalls</strong>. In an etched waveguide the
 dominant loss is scattering from sidewall roughness, and it rises steeply with
 index contrast because more field sits at the wall. An exchanged guide has no
 wall. Its boundary is a diffusion profile, which is smooth by construction.
-No deposition and no etching turns out to be a loss argument as much as a cost
-argument.
+The absence of deposition and etching therefore lowers loss as well as
+cost.
 </p>
 
 <p>What is left, in rough order:</p>
@@ -454,10 +454,10 @@ different effective indices.
 <p>
 The magnitude is typically 10&#8315;&#8308; to 10&#8315;&#8323;, which against a
 &Delta;n of 0.005 is between two and twenty percent of the guiding contrast
-itself. Not a rounding error.
+itself.
 </p>
 
-<p>Consequences, all of which are specified quantities on a real datasheet:</p>
+<p>Consequences, all of which are specified quantities on a datasheet:</p>
 
 <ol class="steps">
 <li><strong>Polarization dependent loss</strong>, because the two polarizations
@@ -465,15 +465,15 @@ have different mode sizes and therefore different coupling to the fiber.</li>
 <li><strong>Polarization dependent wavelength</strong>, if anything in the
 circuit is interferometric.</li>
 <li><strong>Drifting insertion loss</strong>, since a standard fiber delivers a
-polarization state that wanders with temperature and handling. A
-polarization-dependent bridge is a bridge whose loss you cannot specify.</li>
+polarization state that wanders with temperature and handling, so the loss of
+a polarization-dependent bridge cannot be specified as one number.</li>
 </ol>
 
 <p>Three levers, each with a cost:</p>
 
 <ol class="steps">
 <li><strong>Anneal</strong> to relax the stress, which also spreads the profile
-and reduces &Delta;n, so it is not free.</li>
+and reduces &Delta;n.</li>
 <li><strong>Bury the guide</strong>, which makes both the index profile and the
 stress field more symmetric.</li>
 <li><strong>Choose the ion.</strong> Silver is much closer in size to sodium than
@@ -481,7 +481,7 @@ potassium is, so it produces more index change for less stress, at the cost of
 the colloid problem above.</li>
 </ol>
 
-<h2>Do twenty-four channels at 127 &micro;m pitch talk to each other?</h2>
+<h2>Crosstalk between channels at 127 &micro;m pitch</h2>
 
 <p>
 Two parallel guides exchange power through the overlap of one's evanescent tail
@@ -501,39 +501,38 @@ that.
 </div>
 
 <p>
-So no. Not remotely. The number is so far beyond negligible that it stops being
-a design consideration at all. <strong>The die's 127 &micro;m pitch is set by the fiber arrays and
+Direct coupling between neighbouring guides is therefore negligible and plays no
+role in the design. <strong>The die's 127 &micro;m pitch is set by the fiber arrays and
 V-groove blocks it is measured with, not chosen for isolation.</strong> Guides in this platform
 could be packed at thirty to fifty micrometres and still be isolated over
 centimetre-scale parallel runs.
 </p>
 
 <p>
-Which reframes what the fan-out on the glass is for. It is not there to separate
-channels for crosstalk reasons; it is there to convert the connector's
-mechanical pitch into whatever pitch the die wants, using bends whose radius is
-set by the physics two sections above.
+The fan-out on the glass therefore serves to convert the connector's mechanical
+pitch into the pitch the die needs, not to separate channels against crosstalk.
+Its bends have the radius set by the physics two sections above.
 </p>
 
 <div class="warn">
 One caveat: direct evanescent coupling is not the only crosstalk path. Light
 scattered out of a guide can travel in the glass slab itself and be recaptured
 elsewhere, and guides that converge at a bend approach much closer than their
-nominal pitch. Both are real, and neither is captured by the exponential above.
+nominal pitch. Both exist, and neither is captured by the exponential above.
 </div>
 
-<h2>What stage 2 establishes</h2>
+<h2>Summary of stage 2</h2>
 
-<p>The whole stage in eleven statements. If any of them is not obvious, that is
-the section to reread.</p>
+<p>The stage in eleven statements. Each one is covered in the corresponding
+section above.</p>
 
 <ol class="steps">
 <li>An ion-exchanged waveguide is made by <strong>changing glass that is already
 there</strong>, with no deposition and no etching.</li>
 <li>The index rise comes from a larger, more polarizable ion and from the stress
 of forcing it into a smaller site.</li>
-<li>The <strong>small &Delta;n is the point</strong>, not a limitation: glass is
-the intermediate rung between a 10 &micro;m fiber mode and a 0.5 &micro;m chip
+<li>The <strong>small &Delta;n is required</strong>: glass is the intermediate
+step between a 10 &micro;m fiber mode and a 0.5 &micro;m chip
 mode.</li>
 <li>Depth follows <code>&radic;(Dt)</code>, and lateral diffusion makes the
 guide <code>W + 1.6d</code> wide, so <strong>depth and width are not
@@ -541,7 +540,7 @@ independent</strong>.</li>
 <li>Three nearly orthogonal knobs: melt composition sets &Delta;n, time and
 temperature set geometry, the burial field sets depth and symmetry.</li>
 <li>Coupling is an <strong>overlap of fields</strong>. Core radii are almost
-irrelevant, and matching them can even be actively wrong.</li>
+irrelevant, and matching them can be wrong.</li>
 <li>Once V is fixed, w/a is fixed, so <code>w_max = 0.652/NA</code> and the only
 way to enlarge the mode is to <strong>weaken the guide</strong>.</li>
 <li>Bend loss is <strong>tunnelling</strong> through a barrier whose width grows
@@ -551,13 +550,13 @@ with R, so loss is exponential in R and
 physical size of the package.</li>
 <li>Propagation loss is low because there are <strong>no sidewalls</strong>;
 what remains is inhomogeneity, surface scattering, and base-glass purity.</li>
-<li>Stress makes the guide birefringent, which turns polarization into a
-specified quantity rather than an afterthought.</li>
+<li>Stress makes the guide birefringent, which makes polarization dependence a
+specified quantity.</li>
 </ol>
 
 <h2>Check yourself</h2>
 
-<details><summary>Why can you not simply make the glass waveguide's core the same size as the fiber's?</summary>
+<details><summary>Why can the glass waveguide's core not be made the same size as the fiber's?</summary>
 <p>Because at a given &Delta;n the core size is capped by the single-mode
 condition. Matching the fiber's 4.1 &micro;m core at &Delta;n = 0.01 gives
 V = 2.88, above cutoff, so the guide carries a second mode. Coupling is decided
@@ -588,7 +587,7 @@ waveguides and rises steeply with index contrast. A diffused boundary is smooth
 by construction.</p></details>
 
 <details><summary>Would twenty-four channels at 127 &micro;m pitch interfere with each other?</summary>
-<p>No, by an enormous margin. The field decay length is about 3 &micro;m, so at
+<p>No. The field decay length is about 3 &micro;m, so at
 127 &micro;m the overlap is of order exp(&minus;41). The pitch comes from the
 fiber arrays, not from isolation.</p></details>
 

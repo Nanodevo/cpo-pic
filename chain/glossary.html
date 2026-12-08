@@ -30,9 +30,9 @@ h2{margin-top:2.4em}
 
 <h1>Glossary</h1>
 <div class="meta">
-Every abbreviation and named quantity used anywhere in this study, expanded and
-explained in one line. If a page uses a short form without expanding it, that is
-a bug in the page and this is the fallback.
+The abbreviations and named quantities used in this study, each expanded and
+explained in one line. Short forms that a page uses without expanding them are
+listed here.
 </div>
 
 <h2>Light in a waveguide</h2>
@@ -50,8 +50,8 @@ a bug in the page and this is the fallback.
 <tr><td>FSR</td><td><strong>Free spectral range.</strong> Spacing between a resonator's successive resonances.</td></tr>
 <tr><td>phase matching</td><td>Two guides carry modes with the same propagation constant, so their fields stay in step and power can move between them. For the glass-to-silicon pair it happens at one silicon width per polarization; 203 nm for the horizontally polarized modes that matter.</td></tr>
 <tr><td>detuning &delta;</td><td>Difference between the effective indices of two isolated guides, in index units. Zero at phase matching.</td></tr>
-<tr><td>supermode</td><td>A mode of two coupled guides taken as one structure, living partly in both. A pair of guides has two; the light in a taper rides one of them from glass into silicon.</td></tr>
-<tr><td>anticrossing</td><td>The refusal of two supermode curves to cross where the isolated modes would. The closest approach is the gap G.</td></tr>
+<tr><td>supermode</td><td>A mode of two coupled guides taken as one structure, living partly in both. A pair of guides has two; the light in a taper follows one of them from glass into silicon.</td></tr>
+<tr><td>anticrossing</td><td>The avoided crossing of two supermode curves where the isolated modes would cross. The closest approach is the gap G.</td></tr>
 <tr><td>gap G</td><td>Smallest effective-index separation of the two supermodes, reached at phase matching; 6.0 &times; 10<sup>&minus;3</sup> for the 1 &micro;m bondline on the horizontal branch. G = 2&kappa;/k<sub>0</sub>.</td></tr>
 <tr><td>coupling coefficient &kappa;</td><td>Rate, in radians per micrometre, at which amplitude leaks from one guide's mode into the other's, set by the overlap of their fields. Thicker bondline, smaller &kappa;.</td></tr>
 <tr><td>beat length</td><td>&lambda;/(n<sub>+</sub> &minus; n<sub>&minus;</sub>): the distance over which power launched into one guide of a coupled pair sloshes fully into the other and back. Longest at phase matching, 258 &micro;m here.</td></tr>
@@ -68,7 +68,7 @@ a bug in the page and this is the fallback.
 <tr><td>EFL</td><td><strong>Effective focal length.</strong> Measured from the principal plane, which sits inside the glass.</td></tr>
 <tr><td>BFD, FFD</td><td><strong>Back / front focal distance.</strong> Measured from the last / first glass surface, which is where you can put a ruler.</td></tr>
 <tr><td>MTF</td><td><strong>Modulation transfer function.</strong> How much contrast an optic preserves against spatial frequency.</td></tr>
-<tr><td>f/#</td><td><strong>f-number.</strong> Focal length divided by aperture diameter. The single number that says how hard a lens is.</td></tr>
+<tr><td>f/#</td><td><strong>f-number.</strong> Focal length divided by aperture diameter. It indicates how difficult a lens is to correct.</td></tr>
 </table>
 
 <h2>Mathematics and methods</h2>
@@ -79,13 +79,13 @@ a bug in the page and this is the fallback.
 <tr><td>FDTD</td><td><strong>Finite-difference time-domain.</strong> Full-vector, handles sub-wavelength features and back-reflection. Expensive.</td></tr>
 <tr><td>FEM</td><td><strong>Finite element method.</strong> Used here for mode solving on a cross-section.</td></tr>
 <tr><td>BPM</td><td><strong>Beam propagation method.</strong> Fast for long, slowly varying structures. Fails at high contrast and cannot handle back-reflection.</td></tr>
-<tr><td>EME</td><td><strong>Eigenmode expansion.</strong> The right tool for long adiabatic transitions such as tapers.</td></tr>
+<tr><td>EME</td><td><strong>Eigenmode expansion.</strong> Suited to long adiabatic transitions such as tapers.</td></tr>
 <tr><td>RCWA</td><td><strong>Rigorous coupled-wave analysis.</strong> For periodic structures: gratings, metasurfaces.</td></tr>
 <tr><td>POP</td><td><strong>Physical optics propagation.</strong> Zemax's mode for propagating a real beam rather than rays.</td></tr>
 <tr><td>polarization (TE / TM)</td><td>Direction of a mode's electric field across the guide. In a strip waveguide <strong>TE</strong> has the field along the width (horizontal, E<sub>x</sub>) and <strong>TM</strong> along the height (vertical, E<sub>y</sub>). A strip narrower than it is tall has the TM mode as its fundamental; the glass guide's fundamental is TE, and modes exchange power only within one polarization.</td></tr>
 <tr><td>coupled-mode theory</td><td>Describes two or more interacting guides by slowly varying amplitudes in each guide's own mode, with coupling terms for the overlap. Yariv 1973 is the standard statement.</td></tr>
 <tr><td>scattering matrix (S-matrix)</td><td>Table of complex amplitudes relating every outgoing mode at every port to every incoming one. |S<sub>21</sub>|&sup2; between the glass mode at port 1 and the silicon mode at port 2 is the transferred power.</td></tr>
-<tr><td>PML</td><td><strong>Perfectly matched layer.</strong> An absorbing region on the boundary of a simulation box that swallows outgoing light without reflecting it, so that radiation loss is counted as loss.</td></tr>
+<tr><td>PML</td><td><strong>Perfectly matched layer.</strong> An absorbing region on the boundary of a simulation box that absorbs outgoing light without reflecting it, so that radiation loss is counted as loss.</td></tr>
 <tr><td>port (simulation)</td><td>A plane at the end of a simulated structure where the modes are solved and light is launched or collected, one mode at a time.</td></tr>
 <tr><td>compact model</td><td>A formula or lookup that returns a component's scattering matrix from its parameters, so a circuit solver never has to solve fields.</td></tr>
 <tr><td>netlist</td><td>The list of which component connects to which at which port, extracted from the layout. The input of a circuit solver.</td></tr>
@@ -155,7 +155,7 @@ a bug in the page and this is the fallback.
 <tr><td>Cutback</td><td>Measure identical structures of different lengths; the slope is loss per unit length and the intercept is coupling.</td></tr>
 <tr><td>VNA</td><td><strong>Vector network analyser.</strong> Measures S-parameters; S21 gives electro-optic bandwidth.</td></tr>
 <tr><td>PRBS</td><td><strong>Pseudo-random binary sequence.</strong> The test pattern behind an eye diagram.</td></tr>
-<tr><td>GRR, MSA</td><td><strong>Gauge repeatability and reproducibility</strong>, <strong>measurement system analysis.</strong> Proving the instrument before trusting the difference.</td></tr>
+<tr><td>GRR, MSA</td><td><strong>Gauge repeatability and reproducibility</strong>, <strong>measurement system analysis.</strong> Verifying the measurement instrument before a measured difference is trusted.</td></tr>
 </table>
 
 <h2>Process and quality</h2>
@@ -179,8 +179,8 @@ a bug in the page and this is the fallback.
 </table>
 
 <div class="note">
-Part of <a href="index.html">the optical chain</a>. If something is missing from
-this list, it should not have appeared in a page without being expanded.
+Part of <a href="index.html">the optical chain</a>. Abbreviations missing from
+this list should be expanded on the page where they appear.
 </div>
 
 </div>

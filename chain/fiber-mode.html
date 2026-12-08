@@ -83,20 +83,21 @@ mode field radius.</figcaption>
 <div class="plot" style="margin-top:1.6em"><canvas id="c2" role="img" aria-label="The same field amplitude on a logarithmic scale, showing the Gaussian underestimating the tails">Field amplitude versus radius, logarithmic scale.</canvas></div>
 <figcaption>The same data, logarithmic. The exact mode falls off as
 exp(&minus;r), a straight line here. The Gaussian falls as exp(&minus;r&sup2;)
-and curves away. Everything that leaks lives in that gap.</figcaption>
+and curves away. Leakage is governed by the tails, where the two curves
+differ.</figcaption>
 
-<h2>Three things to do with it</h2>
+<h2>Exercises</h2>
 
 <ol class="steps">
 <li><strong>Find the cutoff.</strong> Drag the wavelength down and watch V cross
 2.405. With the datasheet NA of 0.14 this happens near 1500 nm, which would mean
 the fiber is multimode at 1310. It is not, so the quoted NA cannot be the one
 that governs the mode.</li>
-<li><strong>Find the real NA, twice.</strong> Slide NA until cutoff sits at
+<li><strong>Find the effective NA by two routes.</strong> Slide NA until cutoff sits at
 1260 nm, the specified cable cutoff. Then return to 1550 nm and slide NA until
 the Marcuse MFD reads 10.4 &micro;m. The two routes use independent datasheet
 numbers and should land within a few percent of each other, near 0.118.</li>
-<li><strong>Watch where the light lives.</strong> Compare power in the cladding
+<li><strong>Power in the cladding.</strong> Compare power in the cladding
 at 1310 nm and at 1550 nm. Same core in both cases. This is why the same fiber
 bends worse at the longer wavelength.</li>
 </ol>

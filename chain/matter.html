@@ -30,9 +30,9 @@
 
 <h1>Foundations: light in matter</h1>
 <div class="meta">
-Why a refractive index exists at all. One electron in a well, driven by the
+The origin of the refractive index. One electron in a well, driven by the
 light's own field, explains the index, dispersion, absorption and the origin of
-nonlinearity. Every later page rests on this one.
+nonlinearity. The later pages use these results.
 </div>
 
 <h2>Symbols</h2>
@@ -53,12 +53,12 @@ nonlinearity. Every later page rests on this one.
 <tr><td>n&prime;, n&Prime;</td><td>real and imaginary parts of the index; n&Prime; is absorption</td><td>dimensionless</td></tr>
 </table>
 
-<h2>1. The scene</h2>
+<h2>1. Atoms as dipoles in the light field</h2>
 
 <figure>
 <img src="img/polarization-scene.svg" alt="Three panels: an atom with no light, its electron cloud centred on the nucleus; the same atom with light passing, the cloud displaced to one side making a dipole; and many atoms all displaced at once" style="width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff">
-<figcaption>Figure 1. A block of glass with light passing through it. That is the
-entire scene behind every equation on this page.</figcaption>
+<figcaption>Figure 1. A block of glass with light passing through it. The
+equations on this page describe this situation.</figcaption>
 </figure>
 
 <p>
@@ -79,7 +79,7 @@ the light itself. Nothing in the scene is charged or applying a field from
 outside.
 </p>
 
-<h2>2. What &chi; is, and what kind of statement it is</h2>
+<h2>2. Susceptibility as a constitutive relation</h2>
 
 <p>For a weak field the response is proportional to the push:</p>
 
@@ -114,7 +114,7 @@ because whole molecules can rotate to follow a slow field and cannot follow one
 at 10<sup>14</sup> Hz. The frequency dependence of &chi; is dispersion.
 </div>
 
-<h2>3. Why the light appears to slow down</h2>
+<h2>3. Phase delay in a material</h2>
 
 <figure>
 <img src="img/phase-delay.png" alt="Three sine waves: the incident wave, a smaller re-radiated wave lagging it by a quarter cycle, and their sum, whose peaks arrive later than the incident wave's" style="width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff">
@@ -125,8 +125,8 @@ with <code>chain/phase_delay.py</code>.</figcaption>
 
 <p>
 The speed of light in vacuum, c, is constant and is never violated. A light pulse
-nevertheless takes measurably longer to cross a block of glass. Both are true,
-and two tempting pictures of why are wrong: photons do not bounce between atoms,
+nevertheless takes measurably longer to cross a block of glass. Both statements
+are true, and two common explanations are wrong: photons do not bounce between atoms,
 or glass would look like milk, and atoms do not absorb and re-emit with a delay,
 or the beam would lose direction and phase.
 </p>
@@ -142,12 +142,12 @@ slowly.
 </p>
 
 <div class="num">
-The light is not slowed. It is continuously rebuilt out of interference, and
-the rebuilt wave peaks late. The refractive index is a count of how much phase
-the material steals per unit distance.
+Between the atoms the light travels at c. The wave in the material is the sum
+of the incident and re-radiated waves, and that sum peaks late. The refractive
+index measures the phase delay the material adds per unit distance.
 </div>
 
-<h3>Which speed</h3>
+<h3>Front, phase and group velocity</h3>
 
 <table>
 <tr><th>Speed</th><th>What it is</th><th>May it differ from c?</th></tr>
@@ -168,7 +168,7 @@ Relativity constrains what can carry energy or information. A crest in an
 established wave is a label on a pattern, like the lighthouse spot, and carries
 neither. To send information something must <em>change</em>, a change is a new
 front, and fronts travel at exactly c. That is why v<sub>p</sub> = c/n is free to
-be less than c, or in some materials more, without troubling anyone.
+be less than c, or in some materials more, without violating relativity.
 </p>
 
 <h2>4. The driven electron</h2>
@@ -192,8 +192,8 @@ Right, what that lag produces. Regenerate with <code>chain/lorentz.py</code>.</f
 </figure>
 
 <ol class="steps">
-<li><strong>&omega; &lt;&lt; &omega;&#8320;: in phase.</strong> The electron simply
-follows the field. This is glass at telecom: silica's resonance is in the deep
+<li><strong>&omega; &lt;&lt; &omega;&#8320;: in phase.</strong> The electron follows
+the field. This is glass at telecom: silica's resonance is in the deep
 ultraviolet near 120 nm, and 1550 nm light drives it at about 8% of that
 frequency. Far out on the flat side of the curve, where absorption is negligible,
 which is why a fiber loses 0.2 dB per kilometre.</li>
@@ -214,18 +214,19 @@ summing the wavelets from a whole plane of dipoles contributes a further
 quarter cycle from the geometry of the sum. Net: a quarter cycle behind, which
 is a pure phase delay with no energy exchange. At resonance the electron's own
 lag adds another quarter cycle and the re-radiated field is in antiphase with
-the incident one: cancellation, which is absorption. Same oscillator, two
-faces. This is the physical content of the Kramers-Kronig relations: a material
+the incident one: cancellation, which is absorption. Both cases come from the
+same oscillator. This is the physical content of the Kramers-Kronig relations: a material
 cannot have dispersion without absorption somewhere in its spectrum.
 </div>
 
 <p>
-And why prisms work: in the transparent window n rises with frequency because
+This also explains dispersion in a prism: in the transparent window n rises
+with frequency because
 rising frequency means climbing toward the resonance. Blue is nearer the
 ultraviolet than red, sees a larger index, and bends more.
 </p>
 
-<h2>5. The same equation on a playground</h2>
+<h2>5. A playground swing as the same oscillator</h2>
 
 <table>
 <tr><th>Swing</th><th>Bound electron</th></tr>
@@ -262,14 +263,14 @@ At resonance the quality factor Q = &omega;&#8320;/&Gamma; = 20 amplifies the st
 deflection twentyfold, to more than the rope length. The small-angle model has
 left its range of validity. In reality sin &theta; &lt; &theta;, the restoring
 force weakens at large angle, the resonance detunes and the amplitude saturates.
-A pendulum at large amplitude is the anharmonic well of the next section:
-nonlinear optics on a playground.
+A pendulum at large amplitude is an example of the anharmonic well of the
+next section.
 </div>
 
-<h2>6. Four ways equation (1) can fail</h2>
+<h2>6. The four assumptions in equation (1)</h2>
 
 <p>
-There is one &chi;. Equation (1) quietly assumes that P is parallel to E,
+There is one &chi;. Equation (1) assumes that P is parallel to E,
 instantaneous, in phase with E, and proportional to E. Each assumption can be
 dropped on its own.
 </p>
@@ -285,7 +286,7 @@ dropped on its own.
 <p>
 The superscripts in the last row are orders in a Taylor expansion, not
 alternatives. &chi;<sup>(1)</sup> is the ordinary &chi;; the higher terms are
-always present and merely too small to notice until the field is large. Their
+always present but too small to notice until the field is large. Their
 units follow from the equation: &chi;<sup>(2)</sup> in m/V, &chi;<sup>(3)</sup>
 in m&sup2;/V&sup2;.
 </p>
@@ -301,9 +302,10 @@ electron's binding well from a parabola. Regenerate with
 If the well is symmetric, V(&minus;x) = V(x), its expansion has only even powers,
 the restoring force has only odd powers, and the second-order response vanishes
 identically: <strong>centrosymmetric materials have &chi;<sup>(2)</sup> = 0
-exactly</strong>. Silicon, silica and glass are centrosymmetric. That single
-symmetry is why silicon modulators must use the plasma dispersion effect rather
-than the Pockels effect, and why lithium niobate exists as a rival platform.
+exactly</strong>. Silicon, silica and glass are centrosymmetric. This symmetry
+is the reason silicon modulators must use the plasma dispersion effect rather
+than the Pockels effect, and the reason lithium niobate is used as an
+alternative platform.
 </div>
 
 <h2>Check yourself</h2>

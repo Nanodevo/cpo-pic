@@ -26,15 +26,13 @@
 
 <h1>Foundations: rays, lenses and aberration</h1>
 <div class="meta">
-Where light can be treated as rays, what a lens actually does to them, and the
-first failure that makes optical design a profession rather than an equation.
-Every result below was measured in a browser, and every exercise can be repeated
+Where light can be treated as rays, what a lens does to them, and spherical
+aberration, the first departure from the ideal lens. Every result below was measured in a browser, and every exercise can be repeated
 in a few minutes.
 </div>
 
 <p>
-Ray optics is an approximation, and knowing exactly where it stops being true is
-more useful than knowing where it works. It holds when every aperture in the
+Ray optics is an approximation. It holds when every aperture in the
 system is large compared with the wavelength. It fails completely for a
 single-mode waveguide, which is why nothing from this page can be used on
 stages 1 to 4 of the chain. It is included because the language of optical
@@ -50,7 +48,7 @@ No account, no install. Turn on <em>Grid</em> and <em>Snap to Grid</em> under th
 settings gear before starting, so distances can be counted instead of estimated.
 </p>
 
-<h2>1. Focal length, found rather than looked up</h2>
+<h2>1. Focal length by experiment</h2>
 
 <p>
 Place a point source and an ideal lens, then slide the source along the axis
@@ -77,12 +75,11 @@ the same size as the object. This is the only configuration where that happens.
 <div class="eq">1/a + 1/b = 1/f&nbsp;&nbsp;&nbsp;&nbsp;1/200 + 1/200 = 1/100&nbsp;&nbsp;&#10003;</div>
 
 <p>
-The 2f to 2f case is worth committing to memory as a sanity check. If a relay
-you have built produces an image the same size as its object, it is at 2f to 2f
+The 2f to 2f case is a useful check. If a relay you have built produces an image the same size as its object, it is at 2f to 2f
 whether or not that was the intention.
 </p>
 
-<h2>2. Thick lenses have no single origin</h2>
+<h2>2. Focal distances of a thick lens</h2>
 
 <p>
 As soon as a lens has real thickness, the question "measured from where?" has no
@@ -108,12 +105,12 @@ readout gives 186.66 and 200.
 <p>
 Turn the same lens around and the two swap. That is why the measured focus
 position moves by 15 units when a lens is flipped, even though its power has not
-changed by a hair. A catalogue that quotes EFL where you assumed BFD will cost
-you the difference in your mechanical stack, and it is a routine way to lose
-several millimetres on an assembly.
+changed. If a catalogue quotes EFL and the design assumes BFD, the mechanical
+stack is off by the difference, which can amount to several millimetres on an
+assembly.
 </p>
 
-<h2>3. Real surfaces do not have one focus</h2>
+<h2>3. Spherical aberration</h2>
 
 <p>
 An ideal lens obeys 1/a + 1/b = 1/f for every ray at every height. It is a
@@ -143,8 +140,8 @@ lowest order it grows as the square of ray height,
 <div class="eq">LSA &prop; h&sup2;</div>
 
 <p>
-which is why fast lenses are hard and why stopping a lens down cleans it up so
-dramatically. Halve the aperture and the aberration falls by four.
+which is why fast lenses are difficult and why stopping a lens down reduces the
+aberration so strongly. Halve the aperture and the aberration falls by four.
 </p>
 
 <div class="warn">
@@ -154,7 +151,7 @@ marginal focus. For the measurements below, with paraxial at 195 and marginal at
 185, best focus is near 187, not 195.
 </div>
 
-<h2>4. Which way round a lens faces</h2>
+<h2>4. Lens orientation</h2>
 
 <p>
 The same plano-convex lens, same focal length, tested in both orientations.
@@ -218,15 +215,15 @@ no longer perpendicular to it.
 
 <div class="num">
 Aberration at a surface grows faster than the deflection that surface produces.
-Two surfaces each bending a little beat one surface bending a lot. Hence the
-working rule: <strong>point the curved side at the collimated space.</strong>
+Two surfaces each bending a little produce less aberration than one surface
+bending a lot. Hence the working rule: <strong>point the curved side at the collimated space.</strong>
 </div>
 
-<h2>5. Bending: being the optimiser by hand</h2>
+<h2>5. Lens bending at fixed focal length</h2>
 
 <p>
-If sharing the work between two surfaces beats loading one, why stop at a flat
-back surface? Curve both and share it further. Hold the focal length fixed and
+Sharing the deflection between two surfaces reduces the aberration, so the next
+step is to curve both surfaces. Hold the focal length fixed and
 the only free parameter left is the <em>shape</em>, or bending.
 </p>
 
@@ -255,19 +252,18 @@ experiment whose response is the blur.
 
 <div class="warn">
 Expect the bottom of the curve to be flat. Shapes 1 to 3 should land close
-together while 5 and 6 are dramatically worse. If two of them read the same on
-the ruler, that is the finding rather than a failed measurement: near an optimum
-the response surface is flat, and measurement resolution decides whether the
-minimum can be located at all. To force the differences open, push the marginal
+together while 5 and 6 are much worse. If two of them read the same on the
+ruler, the measurement has not failed: near an optimum the response surface is
+flat, and measurement resolution decides whether the minimum can be located. To force the differences open, push the marginal
 ray to h = 48, which raises every LSA by about 1.4&times; and leaves the ranking
 untouched.
 </div>
 
 <p>
-Doing this by hand is worth more than the answer it produces. A Zemax
-optimisation run varies the radii, holds the focal length as a constraint and
-minimises a merit function built from ray errors. It is faster. It is not doing
-anything different.
+Doing this by hand shows what an optimiser does. A Zemax optimisation run
+varies the radii, holds the focal length as a constraint and minimises a merit
+function built from ray errors. It is faster, but it performs the same
+search.
 </p>
 
 <h2>Repeat it yourself</h2>
@@ -286,13 +282,13 @@ Subtract.</li>
 </ol>
 
 <div class="warn">
-If the simulator rejects the lens with "invalid lens parameters", it is
-geometry, not a bug. The sag of a curved surface is
+If the simulator rejects the lens with "invalid lens parameters", the cause is
+the lens geometry. The sag of a curved surface is
 <code>sag = R &minus; &radic;(R&sup2; &minus; h&sup2;)</code> with h the
 semi-diameter, and the centre thickness d must exceed it, or the rim would have
-negative thickness. Minimum edge thickness is a real manufacturability
+negative thickness. Minimum edge thickness is a manufacturability
 constraint, and in Zemax it is a boundary condition placed on the optimiser for
-exactly this reason.
+this reason.
 </div>
 
 <h2>Check yourself</h2>
@@ -308,8 +304,8 @@ measured from the principal planes, which move; the ruler is placed at the glass
 surface, which does not.</p></details>
 
 <details><summary>You halve the aperture of a lens. What happens to the longitudinal spherical aberration?</summary>
-<p>It falls to a quarter. LSA grows as h&sup2;. This is what stopping down buys,
-and the price is a quarter of the light.</p></details>
+<p>It falls to a quarter. LSA grows as h&sup2;. Stopping down reduces the
+aberration in this way, and the transmitted light falls to a quarter.</p></details>
 
 <details><summary>Why is spherical aberration the first aberration a designer attacks?</summary>
 <p>Because it is the only one that survives on the axis. Coma, astigmatism,
@@ -319,8 +315,8 @@ off it. Spherical aberration is at full strength in the middle of the image.</p>
 <div class="note">
 Tool used: <a href="https://phydemo.app/ray-optics/simulator/">Ray Optics
 Simulation</a> by Rick Tu, open source. Next:
-<a href="fiber.html">stage 1, the fiber</a>, where rays stop being a valid
-description at all.
+<a href="fiber.html">stage 1, the fiber</a>, where the ray description no
+longer applies.
 </div>
 
 </div>

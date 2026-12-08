@@ -26,15 +26,15 @@
 
 <h1>Stage 4: inside the chip</h1>
 <div class="meta">
-Once the light is in the silicon, the chip is a circuit. How a whole die is
-simulated as a chain of scattering matrices; the ring resonator, the component
-that sorts wavelengths, with every formula its design turns on and the numbers
-of this die's own rings; and the difference between the ring that measures and
-the ring that demultiplexes. This stage is in progress: the switch cell, the
+The chip as a circuit: how a whole die is simulated as a chain of scattering
+matrices; the ring resonator, the component that sorts wavelengths, with the
+formulas its design depends on and the numbers of this die's rings; and the
+difference between the all-pass ring used for measurement and the add-drop ring
+used for demultiplexing. This stage is in progress: the switch cell, the
 cutback spirals and the add-drop redesign follow.
 </div>
 
-<h2>From fields to circuits</h2>
+<h2>Circuit simulation with scattering matrices</h2>
 
 <figure>
 <img src="img/circuit-ringbank.png?v=7981b3c6" alt="Channel 9 to 10 of the die as a chain of boxes: taper in, bus, four ring sections, bend, route back, taper out" style="width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff">
@@ -45,10 +45,10 @@ connections the layout defines.</figcaption>
 
 <p>
 Stages 1 to 3 solved Maxwell's equations on a cross-section, or along a few
-hundred micrometres of taper, and that is as far as a field solver goes. A die
-is 5 mm on a side with two centimetres of coiled waveguide on it; at 20 nm
-cells a single layer is sixty billion points, and no computer solves that. The
-industry does not try. It simulates in two levels. Every component, a
+hundred micrometres of taper, which is the practical limit of a field solver.
+A die is 5 mm on a side with two centimetres of coiled waveguide on it; at
+20 nm cells a single layer is sixty billion points, beyond what a computer can
+solve. Industry practice is to simulate in two levels. Every component, a
 straight, a bend, a coupler, a taper, gets a <strong>scattering
 matrix</strong>: for each wavelength, the complex amplitude that leaves each
 port for a unit amplitude entering each other port.
@@ -127,7 +127,7 @@ the same equation is read the other way: the FSR gives n<sub>g</sub>, and
 n<sub>g</sub> is the first number a fabricated waveguide is graded by.
 </div>
 
-<h2>Coupling, loss, and how deep a dip is</h2>
+<h2>Coupling, loss and dip depth</h2>
 
 <figure>
 <img src="img/ringbank-spectrum.png?v=50d07405" alt="Transmission of the four-ring bank against wavelength at a 300 nm gap: ten dips about 6 dB deep" style="width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff">
@@ -139,8 +139,8 @@ trip.</figcaption>
 
 <p>
 Two quantities compete inside a ring. Light enters from the bus at each pass;
-light is lost around the loop to sidewall roughness and absorption. Their
-ratio decides everything about the dip.
+light is lost around the loop to sidewall roughness and absorption. The
+balance between the two sets the shape of the dip.
 </p>
 
 <div class="eqwrap"><div class="eq">a&sup2; = 10<sup>&minus;&alpha;L/10</sup>,        p<sub>loss</sub> = 1 &minus; a&sup2;</div><span class="eqno">(4)</span></div>
@@ -157,7 +157,7 @@ until a cutback measurement replaces it, the 75.75 &micro;m loop loses
 K is the <strong>power coupling per pass</strong>, the fraction of the bus light
 that enters the ring each time it passes the gap. &kappa; is the coupling per
 unit length between the two parallel waveguides, from the splitting of their
-symmetric and antisymmetric supermodes exactly as in stage 3, equation (4)
+symmetric and antisymmetric supermodes as in stage 3, equation (4)
 there: for two 500 nm strips 200 nm apart the mode solver gives
 &kappa;<sub>0</sub> = 0.0385 rad/&micro;m. l<sub>eff</sub> is the length over
 which ring and bus interact, the racetrack's 4 &micro;m straight plus the
@@ -194,12 +194,12 @@ Solving equations (5) and (7) for the gap: sin&sup2;&theta; = 0.0044 gives
 &theta; = 0.0663 rad, &kappa; = &theta;/l<sub>eff</sub> = 0.0098 per &micro;m,
 and g = g<sub>0</sub> + ln(&kappa;<sub>0</sub>/&kappa;)/&gamma; =
 0.20 + 1.37/8.18 = <strong>0.367 &micro;m</strong>. The circuit model at a
-370 nm gap gives a dip 34 dB deep. The condition first, the solver as
-confirmation. The die now draws 300 nm, short of that value on purpose:
+370 nm gap gives a dip 34 dB deep, confirming the condition. The die now draws
+300 nm, deliberately short of that value:
 K = 1.3%, three times the assumed loss, and a dip 5.9 dB deep. The loss is a
 placeholder until a cutback measures it, and a real loss above 2.5 dB/cm moves
-the ring towards critical coupling, not past it. The die hedges the other way
-too: channels 14 and 15 carry the same four rings at 367 nm, so the two banks
+the ring towards critical coupling, not past it. The die also covers the other
+case: channels 14 and 15 carry the same four rings at 367 nm, so the two banks
 side by side show which gap the real loss favours.
 </div>
 
@@ -207,8 +207,8 @@ side by side show which gap the real loss favours.
 <div class="means">
 The width of the dip at half its depth, and the <strong>quality factor</strong>
 Q, the resonance wavelength over that width, which is also the number of round
-trips the light makes before it is used up, times 2&pi;/m. This is what the
-deep dip costs: at the 200 nm gap the dip is 0.09 nm wide and Q &asymp; 17,000;
+trips the light makes before it is used up, times 2&pi;/m. The deep dip costs
+linewidth: at the 200 nm gap the dip is 0.09 nm wide and Q &asymp; 17,000;
 at the 300 nm now drawn, 0.022 nm and Q &asymp; 71,000; at critical coupling it
 is 0.011 nm wide and Q &asymp; 140,000. A narrower dip
 sorts wavelengths more finely, and it also drifts off its channel with a
@@ -216,24 +216,25 @@ smaller temperature change, about 0.08 nm per kelvin in silicon, which is why
 every ring in a product carries a heater and a control loop.
 </div>
 
-<h2>The ring that measures and the ring that sorts</h2>
+<h2>All-pass and add-drop rings</h2>
 
 <figure>
 <img src="img/ring-drop.png?v=02db89ca" alt="Top: all-pass ring with one bus, the resonant wavelength circulates and is used up. Bottom: add-drop ring with a second bus, the resonant wavelength crosses to the drop port" style="width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff">
 <figcaption>Top: the all-pass ring of the die. The resonant wavelength
 circulates until the ring's own loss has used it up; what leaks back cancels
-the bus light. A dip, no exit. Bottom: the add-drop ring. A second bus on the
+the bus light. The result is a dip with no output port. Bottom: the add-drop
+ring. A second bus on the
 far side gives the circulating light somewhere to go, and the resonant
 wavelength leaves alone through the drop port while the others
 continue.</figcaption>
 </figure>
 
 <p>
-In the all-pass ring nothing comes out anywhere. The resonant wavelength is
-removed from the bus and turned into heat over a few thousand round trips.
+The all-pass ring has no output for the resonant wavelength. It is removed from
+the bus and turned into heat over a few thousand round trips.
 That makes it a test structure, and it is what channels 9 and 10 are: from its
 dips one reads the free spectral range, the group index, the loss and the
-coupling, everything above. It cannot hand a wavelength to a detector. For
+coupling, all the quantities above. It cannot hand a wavelength to a detector. For
 that the ring needs a second waveguide, the <strong>drop bus</strong>, on its
 far side, and it becomes an <strong>add-drop ring</strong>:
 </p>
@@ -243,12 +244,12 @@ far side, and it becomes an <strong>add-drop ring</strong>:
 D<sub>res</sub> is the power reaching the drop port at resonance, with
 t<sub>1</sub> and t<sub>2</sub> the bus-side and drop-side through amplitudes
 of the two couplers. The balance condition of equation (7) becomes: coupling in
-equals coupling out plus the loss. Both gaps are now knobs, and the ring's own
-loss, which was the whole point of the all-pass ring, becomes a waste that
+equals coupling out plus the loss. Both gaps are now design parameters, and the
+ring's own loss, which the all-pass ring is used to measure, becomes a loss that
 lowers the dropped power. Eight such rings in a row, each tuned to one channel,
 sort eight wavelengths into eight drop ports, each ending on a photodetector:
 the receive side of a wavelength-division-multiplexed transceiver, the circuit
-the die's ring bank is the skeleton of.
+for which the die's ring bank is a skeleton.
 </div>
 
 <h2>The switch cell</h2>
@@ -276,8 +277,8 @@ layout, the 100 &micro;m length difference &Delta;L times the propagation
 constant; the other is set by the heater. With &Delta;&phi; = &minus;&pi;/2
 everything leaves by the upper output, with +&pi;/2 by the lower, and at zero
 the light divides equally. A switch toggles between the two ends, a swing of
-&pi;. This is the routing element of an optical engine: a bit of current
-chooses which of two paths a signal takes. The engine's switches use a
+&pi;. This is the routing element of an optical engine: a heater current
+selects which of two paths a signal takes. The engine's switches use a
 2 &times; 2 coupler on both sides, so that two signals can be routed; on the
 die the input side is a 1 &times; 2, because only one input is fed, and the
 combiner is the engine's 2 &times; 2.
@@ -292,9 +293,9 @@ warming a length L<sub>h</sub> of the arm by &Delta;T adds phase. For the
 L<sub>h</sub> dn/dT) = 21 K. How many milliwatts that takes depends on the
 heater's geometry and the heat path to the substrate, a thermal problem this
 study has not solved; tens of milliwatts is the usual figure for this kind of
-heater, and it is the number that makes large switch fabrics power-hungry.
-On this die the heater has no pads, so the phase is read, not set: from the
-wavelength, below.
+heater, and this figure is why large switch fabrics need a lot of
+power. On this die the heater has no pads, so the phase is read from the
+wavelength response (below) rather than set.
 </div>
 
 <figure>
@@ -304,7 +305,7 @@ o1, 1550 nm. The two outputs trade the light as the heater phase changes, and
 are half a cycle apart. With the heater off the cell does not sit at the
 equal split, because the 100 &micro;m arm difference already adds a fixed
 phase at this wavelength. The 15% missing from the peaks is the MMIs' assumed
-0.3 dB each plus the arms' propagation loss, placeholders both.</figcaption>
+0.3 dB each plus the arms' propagation loss, both placeholders.</figcaption>
 </figure>
 
 <figure>
@@ -319,17 +320,17 @@ electrical contact.</figcaption>
 </figure>
 
 <p>
-Three things the picture teaches. The two outputs add to a constant at each
-wavelength: a lossless interferometer never destroys light, it only steers
-it. That is why both outputs are brought to the glass: their ratio,
+The two figures show three things. The two outputs add to a constant at each
+wavelength: a lossless interferometer does not lose light, it redistributes it
+between the outputs. That is why both outputs are brought to the glass: their ratio,
 P<sub>upper</sub> / (P<sub>upper</sub> + P<sub>lower</sub>), divides out
 everything the two paths share, the coupling to the glass, the arms' loss and
-the hump, and leaves the interference alone; in the model it swings from 0 to
+the hump, and leaves only the interference; in the model it swings from 0 to
 1 at every fringe. Second, the depth of the fringes in that ratio reads how
 evenly the combiner splits, equation (13). And third, the wavelength
 dependence with the heater off is not a defect; the imbalance is chosen so
 that a passive sweep shows sixteen fringes and the cell can be graded with no
-current at all. A balanced cell, &Delta;L = 0, would be flat in wavelength and
+current. A balanced cell, &Delta;L = 0, would be flat in wavelength and
 would need the heater on to be characterised. The first version of the die
 drew a 10 &micro;m imbalance, about 55 nm per fringe: fewer than two fringes
 in a sweep, too few to fit.
@@ -339,21 +340,20 @@ in a sweep, too few to fit.
 
 <figure>
 <img src="img/mzi-interference.png?v=093c0323" alt="Top: two equal waves and their sum for phase differences of zero, a quarter wave and half a wave. Middle: the same as arrows. Bottom: the two output powers against phase difference for perfect and for 40:60 couplers" style="width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff">
-<figcaption>What interference is. Top: two equal waves that have travelled
+<figcaption>Interference of two waves. Top: two equal waves that have travelled
 different paths meet again; in step they add to double, a quarter wave apart
-to &radic;2, half a wave apart to nothing. Middle: the same as arrows, which is
-how the algebra below thinks. Bottom: the two outputs of the interferometer
+to &radic;2, half a wave apart to nothing. Middle: the same as arrows, the
+representation the algebra below uses. Bottom: the two outputs of the interferometer
 against the phase difference, equation (13), and what an imperfect combiner
 does to them.</figcaption>
 </figure>
 
 <p>
-Everything the switch does follows from one fact: light is a wave, and two
-waves that meet add as waves, not as powers. Two equal waves in step give
+The switch relies on interference: two waves that meet add in amplitude, not
+in power. Two equal waves in step give
 twice the amplitude and four times the power; half a wave apart they give
 nothing, and the power has not vanished, it has gone out of the other port.
-The interferometer is a machine for setting that phase difference and reading
-the result. Its two couplers are described by one matrix each:
+The interferometer sets that phase difference and reads the result. Its two couplers are described by one matrix each:
 </p>
 
 <div class="eqwrap"><div class="eq">C = [ t     i&kappa; ]
@@ -381,13 +381,13 @@ above. &Delta;&phi; = &phi;<sub>1</sub> &minus; &phi;<sub>2</sub>. Each output
 is a mix of both arms, with the crossed one a quarter wave behind; that
 quarter wave is why the equal split sits at &Delta;&phi; = 0 and the full
 ones at &plusmn;&pi;/2. For K = &frac12; these are equation (10). The two
-always add to 1: nothing is lost, only steered. An imperfect combiner shrinks
+always add to 1: no light is lost, it is redistributed. An imperfect combiner shrinks
 both swings alike: the factor 2&radic;(K(1 &minus; K)) is the
 <strong>visibility</strong>, 0.98 for a 40:60 combiner, so each output's null
 bottoms at &frac12;(1 &minus; 0.98) = 1%, a 20 dB extinction ratio. That
-factor is exactly what the fringe depth of the ratio above measures. An
-imbalanced splitter adds a second, similar loss of visibility; one sweep
-cannot tell the two apart, which is the price of a single input.
+factor is what the fringe depth of the ratio above measures. An imbalanced
+splitter adds a second, similar loss of visibility; one sweep cannot tell the
+two apart, a limitation of having a single input.
 </div>
 
 <div class="eqwrap"><div class="eq">&Delta;&phi; = ( 2&pi;/&lambda; ) [ n<sub>eff</sub> &Delta;L + &Delta;n &middot; L<sub>h</sub> ]</div><span class="eqno">(14)</span></div>
@@ -401,7 +401,7 @@ of wavelength, the 5.9 nm of the spectrum above. Or an index difference
 but weak, which is how a Mach-Zehnder <strong>modulator</strong> writes data
 onto light at tens of gigabits per second; or by a change in whatever touches
 the waveguide, which is how the same structure becomes a <strong>sensor</strong>.
-The interferometer does not care what caused &Delta;&phi;; it only reads it.
+The interferometer responds to &Delta;&phi; whatever its cause.
 </div>
 
 <div class="eqwrap"><div class="eq">dP/d&Delta;&phi; is largest where the outputs are equal:        the quadrature point</div><span class="eqno">(15)</span></div>
@@ -412,11 +412,11 @@ the output changes fastest and most linearly with the phase: the
 interferometer is biased there, usually with a heater, and the signal rides on
 the slope. With a 1 &times; 2 splitter in front, the halfway point is
 &Delta;&phi; = 0, the balanced arms; with a coupler on both sides it is
-&Delta;&phi; = &pi;/2. The same cell, three different jobs, chosen by where on
-the curve it is parked.
+&Delta;&phi; = &pi;/2. The same cell serves three purposes, depending on its
+operating point on the curve.
 </div>
 
-<h2>What stage 4 has established so far</h2>
+<h2>Summary of stage 4 so far</h2>
 
 <ol class="steps">
 <li>A chip is simulated in two levels: field solvers for components, a
@@ -426,12 +426,12 @@ scattering matrix.</li>
 the spacing of its resonances is <strong>&lambda;&sup2;/(n<sub>g</sub>L)</strong>,
 and the group index, not the effective index, is what sets it.</li>
 <li>The depth of a dip is decided by two numbers, the coupling per pass and the
-loss per round trip. They are equal at <strong>critical coupling</strong>, and
-the gap is the knob: 367 nm for this ring at the assumed loss. The die draws
+loss per round trip. They are equal at <strong>critical coupling</strong>, which
+the gap sets: 367 nm for this ring at the assumed loss. The die draws
 300 nm, short of it, because the loss is only assumed, and a second bank at
 367 nm beside it.</li>
 <li>The deep dip costs linewidth: Q rises from 17,000 to 140,000, and with it
-the sensitivity to temperature. Heaters follow.</li>
+the sensitivity to temperature, which is why rings need heaters.</li>
 <li>The die's rings are <strong>all-pass</strong>: they measure. Sorting
 wavelengths needs <strong>add-drop</strong> rings with a second bus, and that
 redesign is the next step of this stage.</li>

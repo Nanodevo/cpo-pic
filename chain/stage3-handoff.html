@@ -26,14 +26,14 @@
 
 <h1>Stage 3: the hand-off from glass to silicon</h1>
 <div class="meta">
-How light leaves a 6 &micro;m glass guide and ends up in a 0.5 &micro;m silicon
-wire without ever crossing an interface. Phase matching, supermodes, the beat
+Evanescent transfer of light from a 6 &micro;m glass guide into a 0.5 &micro;m
+silicon wire, without a face-to-face joint. Phase matching, supermodes, the beat
 length, the adiabaticity parameter, the profile that holds it constant, and the
-three-dimensional check that caught the first design following the wrong
+three-dimensional check that found the first design had followed the wrong
 polarization.
 </div>
 
-<h2>The scene</h2>
+<h2>Geometry of the hand-off</h2>
 
 <figure>
 <img src="img/handoff.svg?v=7ee56839" alt="Side view of the ion-exchanged guide in the glass, the adhesive bondline above it, and the silicon taper of the die lying on the adhesive; the mode starts in the glass and climbs into the silicon as the taper widens" style="width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff">
@@ -44,15 +44,15 @@ stage.</figcaption>
 </figure>
 
 <p>
-Stage 2 ended with a number that closes the obvious route: butt-coupling the
+Stage 2 ended with a number that rules out direct butt-coupling: coupling the
 glass guide's 6.6 &micro;m mode straight into a silicon wire's 0.5 &micro;m mode
-would cost 5.55 dB in size mismatch alone. The hand-off is therefore not a joint
-at all. The two guides lie side by side, one on each side of a 1 &micro;m
+would cost 5.55 dB in size mismatch alone. The hand-off is therefore not a
+joint. The two guides lie side by side, one on each side of a 1 &micro;m
 adhesive layer, and the light moves from one to the other <em>through</em> their
 overlapping evanescent tails while both guides run in parallel for two
-millimetres.<sup class="cite"><a href="references.html#r6">[6]</a></sup> Nothing
-is cut, nothing is aligned face to face, and the transfer is decided by the
-shape of the silicon along the way.
+millimetres.<sup class="cite"><a href="references.html#r6">[6]</a></sup> No
+face-to-face alignment is involved, and the transfer is set by the shape of the
+silicon along the taper.
 </p>
 
 <p>
@@ -62,8 +62,8 @@ The parts, with the numbers this stage uses throughout. The glass guide is the
 n<sub>eff</sub> = 1.5049 and a mode field diameter of 6.6 &micro;m. The
 adhesive is 1 &micro;m of index-matched glue, n = 1.500. The silicon is a
 220 nm thick strip whose width w changes along the light, from a narrow tip to
-500 nm over a length L = 2 mm. Effective index is the one symbol the whole
-stage turns on:
+500 nm over a length L = 2 mm. The central quantity of this stage is the
+effective index:
 </p>
 
 <div class="eqwrap"><div class="eq">&beta; = k<sub>0</sub> &middot; n<sub>eff</sub>,        k<sub>0</sub> = 2&pi;/&lambda;</div><span class="eqno">(1)</span></div>
@@ -84,13 +84,13 @@ is compressed about 700 times; at true scale the shape is 4000 times longer
 than it is wide, which is why every layout viewer shows it as a line.</figcaption>
 </figure>
 
-<h2>A strip narrower than it is tall has two kinds of mode</h2>
+<h2>TE and TM modes of a narrow silicon strip</h2>
 
 <p>
 A wide silicon strip guides tightly: at w = 500 nm the mode has
 n<sub>eff</sub> = 2.44, most of its power inside the silicon. Narrow the strip
 and the mode spills out, and its n<sub>eff</sub> falls toward the index of
-whatever surrounds it. So far this is the same story as the fiber in stage 1.
+whatever surrounds it. This is the same behaviour as the fiber in stage 1.
 What is new is that the strip has two fundamental modes, not one, and which of
 them is "the" fundamental depends on the width.
 </p>
@@ -112,8 +112,8 @@ fundamental, and the horizontal one falls away faster.
 <p>
 The glass guide's fundamental mode is horizontally polarized. It can only
 exchange power with a silicon mode of the same polarization, so the branch
-that matters for the hand-off is the horizontal, E<sub>x</sub>, one. Here it is,
-solved in the full three-dimensional cross-section used by the simulation of
+that matters for the hand-off is the horizontal, E<sub>x</sub>, one. The table
+gives it, solved in the full three-dimensional cross-section used by the simulation of
 this stage, with a 5 nm mesh on the silicon:<sup class="cite"><a href="references.html#r19">[19]</a></sup>
 </p>
 
@@ -132,10 +132,10 @@ this stage, with a 5 nm mesh on the silicon:<sup class="cite"><a href="reference
 </table>
 
 <p>
-Two things to read off. First, below about 199 nm the isolated strip carries no
-horizontally polarized mode at all; its would-be n<sub>eff</sub> drops under
+The table shows two things. First, below about 199 nm the isolated strip carries no
+horizontally polarized mode; its would-be n<sub>eff</sub> drops under
 1.500 and the field is no longer bound. A 180 nm tip on its own guides nothing
-in this polarization, which is exactly the role a tip should play: a small
+in this polarization, which is the intended role of a tip: a small
 perturbation on the glass mode. Second, on the way down n<sub>eff</sub> passes
 through the glass guide's value:
 </p>
@@ -151,11 +151,11 @@ exchange averages out.
 
 <figure>
 <img src="img/branches.png?v=c8afae36" alt="Effective index against silicon width for two branches: the 2D sweep of the fundamental silicon mode, crossing the glass line at 156 nm, and the horizontally polarized mode in the 3D cross-section, crossing at 203 nm" style="width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff">
-<figcaption>Two branches, two crossings. The dashed curve is the sweep of "the
+<figcaption>Two branches and their crossings with the glass line. The dashed curve is the sweep of "the
 fundamental silicon mode" that stage 3 was first designed on; below 220 nm it is
 the vertical mode, and it crosses the glass line at 156 nm. The solid curve is
-the horizontal mode the glass light actually couples to. It crosses at 203 nm.
-How this was found is told below, under "What rung 2 caught".</figcaption>
+the horizontal mode the glass light couples to. It crosses at 203 nm.
+How this was found is described below, under "The first design and its three-dimensional check".</figcaption>
 </figure>
 
 <p>
@@ -170,12 +170,12 @@ on 21 and 22, 150 nm on all the others. On the solid branch the 180 nm tip, chan
 starts below the crossing.
 </p>
 
-<h2>Solved together: supermodes and the anticrossing</h2>
+<h2>Supermodes and the anticrossing</h2>
 
 <figure>
 <img src="img/anticrossing.png?v=694ffc0b" alt="Effective index of the two guides against silicon width near 203 nm: the isolated curves cross, the coupled solution splits into an upper and a lower supermode that avoid each other" style="width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff">
 <figcaption>The two guides alone would cross at 203 nm. Solved together they
-refuse to. The light rides the upper curve from a glass-like mode on the left
+do not cross. The light follows the upper curve from a glass-like mode on the left
 into a silicon-like mode on the right, and the gap at the closest approach sets
 the beat length. The coupled points come in pairs because the mesh resolves the
 width in steps.</figcaption>
@@ -230,20 +230,19 @@ algebra:
 <div class="means">
 f<sub>Si</sub> is the fraction of the upper supermode's power carried in the
 silicon. Far on the narrow side (&delta; &lt;&lt; &minus;G) it is 0: the mode is
-the glass mode with a whisper of silicon. At the crossing it is exactly &frac12;.
+almost entirely the glass mode. At the crossing it is exactly &frac12;.
 Far on the wide side it is 1. At the 180 nm tip the detuning is 3.7 gaps below
 the crossing and f<sub>Si</sub> is 1.7%: launching the pure glass mode there
-mismatches the supermode by that much, and that is the floor under everything
-that follows.
+mismatches the supermode by that much, and this mismatch sets a floor under
+the results that follow.
 </div>
 
 <p>
-That is the whole mechanism in one sentence: <strong>if the taper changes
-slowly enough, the light stays in the upper supermode, and the upper supermode
-turns from glass into silicon by itself.</strong> Nothing is coupled "across"
-in the ordinary sense. The mode the light is in simply changes its shape as the
-structure changes underneath it. Everything that follows is about the words
-"slowly enough".
+The mechanism: <strong>if the taper changes slowly enough, the light stays in
+the upper supermode, and the upper supermode changes from glass-like to
+silicon-like along the taper.</strong> Nothing is coupled "across" in the
+ordinary sense. The mode the light is in changes its shape as the structure
+changes. The rest of this stage quantifies "slowly enough".
 </p>
 
 <h2>The beat length</h2>
@@ -276,21 +275,21 @@ long and only a small fraction of the power ever visits the other guide.
 </div>
 
 <p>
-A number to hold on to: a quarter of a millimetre, at a place where the guides
-are a micrometre apart. The two lengths are not in competition. The adhesive
-thickness sets &kappa;, &kappa; sets G, and G sets L<sub>b</sub>. A thicker
+The beat length is about a quarter of a millimetre, while the guides are a
+micrometre apart. The two lengths do not compete: the adhesive thickness sets &kappa;, &kappa; sets G, and G sets L<sub>b</sub>. A thicker
 bondline makes the slosh slower, and it is the slowness that the taper must
 respect.
 </p>
 
-<h2>Offered against needed</h2>
+<h2>Taper length in the transfer window</h2>
 
 <figure>
 <img src="img/taper-window.png?v=217977ec" alt="Top: silicon width against position for the linear 180 to 500 nm taper with the 183 to 223 nm window shaded. Bottom: beat length of the coupled pair at each position along that window" style="width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff">
 <figcaption>On one axis: the length the linear taper spends inside the 183 to
 223 nm window, and the beat length of the coupled pair at each point of it. The
-taper offers 250 &micro;m; one full slosh needs 258 &micro;m at the crossing.
-About one slosh: marginal, not hopeless.</figcaption>
+taper spends 250 &micro;m in the window; one full slosh needs 258 &micro;m at
+the crossing. The taper therefore provides about one slosh, which is
+marginal.</figcaption>
 </figure>
 
 <p>
@@ -300,10 +299,10 @@ supermode changes character, within about 20 nm either side of the crossing,
 and the linear taper crosses that 40 nm of width in 250 &micro;m. Along the
 same stretch, the beat length from equation (6) rises from 77 &micro;m at
 183 nm through 258 &micro;m at the crossing and falls back to 74 &micro;m at
-218 nm. The taper offers roughly one slosh where the exchange is slowest.
+218 nm. The taper provides roughly one slosh where the exchange is slowest.
 </p>
 
-<h2>Adiabaticity, made a number</h2>
+<h2>The adiabaticity parameter</h2>
 
 <p>
 "Slowly enough" can be quantified. Write the upper supermode's composition as a
@@ -322,8 +321,8 @@ mode's composition is being asked to change. &epsilon; &lt;&lt; 1 means the
 structure changes over many beat lengths and the transfer is adiabatic;
 &epsilon; near 1 means the structure changes within one beat and the light
 cannot follow. The second form uses tan 2&theta; = G/&delta;. The
-(&delta;&sup2; + G&sup2;)<sup>3/2</sup> in the denominator is the point: at the
-crossing &delta; = 0 and &epsilon; is largest, so it is there that the taper
+(&delta;&sup2; + G&sup2;)<sup>3/2</sup> in the denominator is the important
+term: at the crossing &delta; = 0 and &epsilon; is largest, so it is there that the taper
 must be slowest. And G&sup2; in that denominator is why a larger gap makes the
 whole problem easier: doubling G quarters &epsilon; for the same taper.
 </div>
@@ -341,22 +340,22 @@ For the linear taper, d&delta;/dz is the slope of the silicon curve at the
 crossing, about 1.0 &times; 10<sup>&minus;3</sup> per nanometre of width, times
 the taper's 0.16 nm per micrometre, giving 1.6 &times; 10<sup>&minus;4</sup>
 per micrometre. Put into equation (7) at &delta; = 0, &epsilon; comes out at
-0.53. The linear taper is on the edge: not adiabatic by the usual rule of
-thumb, which asks for 0.1, but not violent either.
+0.53. The linear taper is marginal: not adiabatic by the usual rule of thumb,
+which asks for 0.1, but not abrupt either.
 </p>
 
 <p>
-The repair follows from asking the opposite question: what profile holds
-&epsilon; constant? Set &epsilon; to a chosen value in equation (7) and
+A better profile follows from asking which profile holds &epsilon; constant.
+Set &epsilon; to a chosen value in equation (7) and
 integrate:<sup class="cite"><a href="references.html#r17">[17]</a></sup>
 </p>
 
 <div class="eqwrap"><div class="eq">z(&delta;) = &delta; / ( 2 &epsilon; k<sub>0</sub> G &radic;( &delta;&sup2; + G&sup2; ) ) + constant</div><span class="eqno">(8)</span></div>
 <div class="means">
 This gives position as a function of detuning, and through the silicon curve,
-as a function of width. The profile crawls through the crossing, where the
-bracket is smallest, and races through the wide part, where nothing is
-happening. Choosing &epsilon; so that the whole profile is 2 mm long gives
+as a function of width. The profile changes slowly through the crossing, where
+the bracket is smallest, and quickly through the wide part, where no transfer
+takes place. Choosing &epsilon; so that the whole profile is 2 mm long gives
 &epsilon; = 0.020, and the taper spends 1.97 of its 2 mm between 183 and
 223 nm. That is more caution than the rule of thumb asks for: the same profile
 held at &epsilon; = 0.1 is 404 &micro;m long.
@@ -412,15 +411,14 @@ at the end.
 </table>
 
 <p>
-Three readings. The linear taper and Landau-Zener agree to within a percent,
-which is what the estimate should do when the sweep really does start well
-below the crossing. The shaped taper reaches about 98% at every length from
+The table gives three results. The linear taper and Landau-Zener agree to
+within a percent, as expected when the sweep starts well below the crossing. The shaped taper reaches about 98% at every length from
 150 &micro;m upward, and the bottom panel shows why it goes no higher: the 1.7%
 mismatch at the tip launches that much into the lower supermode, which then
 beats against the upper one, and the final fraction wobbles by a percent or two
 with length around a level the start has set. A 170 nm tip would halve the
 floor. Third, the shaped profile at 2 mm is far slower than it needs to be; a
-400 &micro;m shaped taper does the same job, and length on a die is not free.
+400 &micro;m shaped taper does the same job, and die length has a cost.
 </p>
 
 <div class="warn">
@@ -428,12 +426,12 @@ What the two-mode model cannot see: radiation into the adhesive and the glass
 substrate, the other polarization, the glass guide's own higher modes,
 reflection, and the fact that &kappa; itself changes along the taper as the
 silicon mode swells. It is a model of one mechanism, and it says the mechanism
-is marginal for the linear taper and comfortable for the shaped one. Whether
-the other mechanisms take a share is what rung 2 is for. Rung 2 has already
-earned its keep once on this page, as the next section tells.
+is marginal for the linear taper and comfortable for the shaped one. Rung 2
+checks whether the other mechanisms take a share. The next section describes an
+error in the first design that rung 2 found.
 </div>
 
-<h2>What rung 2 caught</h2>
+<h2>The first design and its three-dimensional check</h2>
 
 <p>
 Stage 3 was first designed on the dashed branch of the branches figure: a
@@ -450,14 +448,14 @@ expansion, priced at 1.33 credits, and run on 2026-09-03.
 It transferred 2.2%. The scattering matrix said where the rest went: 71.5% of
 the launched glass mode arrived at the far end still in the glass mode, 1.1%
 was reflected, and the power in the silicon grew only slowly with taper length,
-from 1.5% at 300 &micro;m to 4.8% at 5 mm. A disagreement of that size is not a
-solver difference; it is one input being wrong, and a free local solve of the
+from 1.5% at 300 &micro;m to 4.8% at 5 mm. A disagreement of that size points
+to a wrong input rather than a solver difference, and a free local solve of the
 same cross-section with the same mode solver found which one. Below 220 nm the
 strip is taller than it is wide, the sweep had followed the vertical mode down
 through the swap without noticing, and the horizontal mode the glass light
 couples to does not cross the glass line until 203 nm. The shaped taper crawled
-through 140 to 162 nm, where nothing happens for that polarization, and then
-raced through the real crossing at 1.4 nm per micrometre, seven times faster
+through 140 to 162 nm, where no transfer takes place for that polarization, and
+then passed through the actual crossing at 1.4 nm per micrometre, seven times faster
 than a linear taper. Two percent is about what a sudden crossing should give.
 </p>
 
@@ -471,11 +469,11 @@ boundaries. A null test settled it differently: the same stack with the silicon
 a uniform 300 nm strip, ten identical cells, sixteen modes. The two silicon
 modes passed at 100.0%, the glass mode at 98.7%. In identical cells nothing can
 be lost at a boundary, so the 1.3% over 100 &micro;m is the absorbing layer on
-the walls of the 16 &times; 12 &micro;m box eating the tails of a mode
+the walls of the 16 &times; 12 &micro;m box absorbing the tails of a mode
 6.6 &micro;m across; the solver reports it as an imaginary part of the glass
 mode's index, 1.5 &times; 10<sup>&minus;5</sup>, which predicts 22% over 2 mm.
-That is the missing quarter. The lesson is the same one in a different place:
-an eigenmode-expansion result is believed only when its column sums are one,
+That is the missing quarter. An eigenmode-expansion result is therefore
+accepted only when its column sums are one,
 and a null test on a uniform structure is how the numerical losses are
 separated from the physical ones before any taper is judged.
 </p>
@@ -484,7 +482,7 @@ separated from the physical ones before any taper is judged.
 Every figure above was regenerated on the corrected branch from the same
 scripts, which now read the branch from a file; the first branch is archived
 beside it so that the original figures remain reproducible. The physics
-sections did not change. Their inputs did.
+sections are unchanged; only their inputs changed.
 </p>
 
 <h2>Rung 2, rebuilt: eigenmode expansion in three dimensions</h2>
@@ -498,8 +496,8 @@ with a port at each end. Built by <code>chain/taper_eme.py</code>.</figcaption>
 </figure>
 
 <p>
-<strong>Eigenmode expansion</strong> (EME) is the method built for structures
-like this one: long along the light, slowly varying, with nothing happening in
+<strong>Eigenmode expansion</strong> (EME) is suited to structures like this
+one: long along the light, slowly varying, with nothing happening in
 the transverse plane that a mode solver cannot capture.<sup class="cite"><a href="references.html#r18">[18]</a></sup>
 The taper is cut into cells along z. In each cell the cross-section is frozen
 and its modes are solved, all of them, glass-like, silicon-like, both
@@ -519,7 +517,7 @@ into one scattering matrix for the whole taper. Its element S<sub>21</sub>
 between the glass mode at port 1 and the silicon mode at port 2 is the answer,
 and |S<sub>21</sub>|&sup2; is the transferred power. Because each cell's modes
 are solved once, changing the length of every cell by the same factor costs
-nothing new: a sweep over taper lengths comes free with a single run. And the
+nothing new: a sweep over taper lengths needs only a single run. And the
 column sums of the matrix are the built-in check on whether the basis was big
 enough.
 </div>
@@ -544,16 +542,17 @@ correctly: at the 180 nm tip the solver's mode 0 is the silicon strip's own
 vertically polarized mode, still bound there and sorting above the glass mode,
 so the glass mode is input mode 1. Read that way, the shaped job lost 99% of
 the glass light to nowhere, and a null test through a uniform strip passed the
-glass mode at 98.7%, so the fault lay in the taper region and had to be seen.
+glass mode at 98.7%, so the fault lay in the taper region and needed a field monitor
+to locate.
 A short job covering only the crossing, the die's linear taper from 180 to
 240 nm over 375 &micro;m with a coarse field monitor, showed it: the light left
-the glass guide and entered the silicon between 182 and 207 nm exactly as the
-supermode picture says, and then the total field fell thirty-fold at one cell
+the glass guide and entered the silicon between 182 and 207 nm as the
+supermode picture predicts, and then the total field fell thirty-fold at one cell
 boundary at 216 nm, the width where the strip's horizontal and vertical modes
 are degenerate. The mode solver's absorbing layers make its modes complex and
 non-orthogonal, and at that degeneracy the expansion of the incoming field
 leaked. The same job with the absorbing layers removed from the mode solver,
-mirrors instead, gave the answer the whole stage was waiting for:
+mirrors instead, gave the following result:
 </div>
 
 <table>
@@ -566,14 +565,14 @@ mirrors instead, gave the answer the whole stage was waiting for:
 </table>
 
 <p>
-Three points apart, on a quantity the two models reach by entirely different
-routes. The one-quarter shortfall of the die's own linear taper is therefore the
+The two values differ by three percentage points, although the two models
+reach them by different routes. The one-quarter shortfall of the die's own linear taper is therefore the
 adiabaticity the two-mode model predicted, not a mechanism it could not see;
 the other columns of the same matrix pass the silicon's vertical mode at 98%
 and the glass TM mode at 99%. The shaped profile's 98% remains a two-mode
 prediction, unverified in three dimensions, because the shaped job ran with the
-faulty mode solver and rerunning it was not worth the credits once the linear
-result had settled the model. The transcribed matrices of both crossing runs
+faulty mode solver and rerunning it was not judged worth the credits once the
+linear result had confirmed the model. The transcribed matrices of both crossing runs
 are in <code>chain/eme/crossing_runs.json</code>.
 </p>
 
@@ -589,10 +588,10 @@ axis is relative; the transferred power is the 74.5% of the table. Transcribed
 from the notebook; drawn by <code>chain/crossing_fields.py</code>.</figcaption>
 </figure>
 
-<h2>What stage 3 establishes</h2>
+<h2>Summary of stage 3</h2>
 
-<p>The stage in twelve statements. If any of them is not obvious, that is the
-section to reread.</p>
+<p>The stage in twelve statements. Each one is covered in the corresponding
+section above.</p>
 
 <ol class="steps">
 <li>The hand-off is <strong>not a joint</strong>. The guides run in parallel
@@ -604,11 +603,11 @@ the one polarized like itself, the horizontal one.</li>
 <li>Power moves freely only where the two isolated guides are <strong>phase
 matched</strong>, here at a silicon width of 203 nm on the horizontal branch,
 and that width is set by the glass, not by the silicon.</li>
-<li>Below about 199 nm the isolated strip carries no horizontal mode at all,
-which is exactly what a tip should be.</li>
+<li>Below about 199 nm the isolated strip carries no horizontal mode,
+which is what a tip should be.</li>
 <li>Solved together, the pair has two <strong>supermodes</strong> that avoid
 each other by a gap G at the crossing, 6.0 &times; 10<sup>&minus;3</sup> here.
-The light rides the upper one from glass into silicon.</li>
+The light follows the upper one from glass into silicon.</li>
 <li>The <strong>beat length</strong> &lambda;/&radic;(&delta;&sup2;+G&sup2;)
 is the distance of one full exchange. It is longest at the crossing,
 258 &micro;m here, and it is set by the bondline, not compared with it.</li>
@@ -622,14 +621,14 @@ crossing: marginal, and the two-mode model gives it 77%.</li>
 same.</li>
 <li>The first design followed the wrong polarization branch, and the
 three-dimensional solve found it: 2.2% transferred, the light still in the
-glass. <strong>A model that tracks one mechanism can only say that mechanism is
-fine.</strong></li>
+glass. <strong>A model that tracks one mechanism can only report on that
+mechanism.</strong></li>
 <li>An eigenmode-expansion result is believed only when its column sums are
 one; a null test on a uniform structure separates the solver's losses from the
 physics before any taper is judged.</li>
 <li>The three-dimensional solve of the crossing gives <strong>74.5%</strong>
-for the die's linear taper against 77% from the two-mode model: the model was
-right once its inputs were, and rung 2 is what proved it.</li>
+for the die's linear taper against 77% from the two-mode model: with corrected
+inputs the two-mode model agrees with the three-dimensional check.</li>
 </ol>
 
 <h2>Check yourself</h2>
@@ -644,7 +643,7 @@ face.</p></details>
 <p>At 220 nm the strip is square and the horizontally and vertically polarized
 modes are degenerate. Below it the vertical one becomes the fundamental and the
 horizontal one falls away faster, reaching cutoff against the adhesive near
-199 nm. A sweep that simply follows the lowest mode changes polarization on the
+199 nm. A sweep that follows the lowest mode changes polarization on the
 way down without any warning in the numbers.</p></details>
 
 <details><summary>The beat length at the crossing is 258 &micro;m. Does the adhesive have to be thinner than that?</summary>
@@ -674,10 +673,10 @@ mode accumulates, not the modes themselves. The cell scattering matrices are
 rebuilt from the same modes and multiplied again.</p></details>
 
 <details><summary>The shaped taper transfers 98% at 400 &micro;m and 98% at 2 mm. Which would you put on the die?</summary>
-<p>The short one, other things being equal. Die area is not free, a longer
+<p>The short one, other things being equal. Die area has a cost, a longer
 taper has more sidewall to scatter from and more length over which the bondline
-must stay uniform, and the extra caution buys nothing the two-mode model can
-see. The 2 mm version exists because the study started from a 2 mm taper; the
+must stay uniform, and the extra margin brings no gain that the two-mode model
+can see. The 2 mm version exists because the study started from a 2 mm taper; the
 number to design to is &epsilon;, not the length.</p></details>
 
 <div class="note">
